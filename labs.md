@@ -7,7 +7,7 @@ There are three short labs: two in session 1 and one in session 2. You do every 
 
 ## How to use these labs
 
-- **Where you work:** the lab page, <https://skillrepos.github.io/tlsdemyst/>. Type your answers there; they are saved on your own device and are not sent anywhere. **Labs 1 and 2**, and the security lab at the end, each have a page of their own where you do the whole lab: the buttons you press and the boxes for your answers (linked from the top of the lab page). Those answers show on the lab page too.
+- **Where you work:** <https://skillrepos.github.io/tlsdemyst/> lists every lab. Each lab has a page of its own with the steps, the buttons to press and the boxes for your answers. Your answers are saved on your own device and are not sent anywhere; the list page can save or copy all of them at the end.
 - **What you need:** a phone or a laptop with a web browser. There is nothing to install. For two of the labs to try on your own (“Teach it your rules” and the security lab) you also need any chatbot you already use (ChatGPT, Copilot, Gemini, Claude). If your work laptop blocks the lab page, use your phone.
 - **Prefer paper or a file?** Download `lab-workbook.pdf` from the lab page and type into it, or write on a printed copy.
 - **One rule:** never paste company data into a chatbot. Every lab here that uses a chatbot uses only the sample text in these labs. “Start your own pilot page”, at the end, is about your own work, but it uses no chatbot, and your answers stay with you.

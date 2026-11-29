@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On your own: Start your own pilot page — AI Demystified labs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23002060'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3E≡%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --navy:#002060; --blue:#003366; --orange:#ED7D31; --purple:#7030A0; --pale:#DCE9F7; --line:#D9D9D9; --ink:#222; --grey:#5b6470; --green:#2E7D32; --red:#C00000; --field:#9aa5b4; --run:#0A6672; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color:var(--ink); background:#f5f7fa; font-size:17px; line-height:1.5; }
+  header.top { background:var(--navy); color:#fff; padding:18px 16px 14px; }
+  header.top h1 { margin:0 0 4px; font-size:22px; }
+  header.top p { margin:0; opacity:.9; font-size:15px; }
+  header.top .where { display:inline-block; background:#fff; color:var(--navy); font-weight:700; font-size:13px; letter-spacing:.05em; text-transform:uppercase; border-radius:20px; padding:3px 11px; margin:0 0 8px; }
+  nav.pages { background:#fff; border-bottom:1px solid var(--line); padding:8px 12px; font-size:15px; display:flex; gap:14px; flex-wrap:wrap; }
+  nav.pages a { color:var(--blue); text-decoration:none; padding:4px 0; }
+  nav.pages a.here { font-weight:700; border-bottom:3px solid var(--orange); }
+  /* The Lab 1 and Lab 2 pages and the security lab page (rag.html, mcp.html, injection.html) are teal; this page is navy. Keep them different. */
+  nav.pages a::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--navy); margin-right:6px; }
+  nav.pages a.run { color:var(--run); } nav.pages a.run::before { background:var(--run); border-radius:3px; }
+  a.btn.run { background:var(--run); } .runword { color:var(--run); }
+  main { max-width:780px; margin:0 auto; padding:4px 12px 80px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin:16px 0; }
+  .rule { background:#FFF6D6; border:1px solid #E0B400; color:#5a4500; border-radius:10px; padding:10px 12px; font-weight:600; margin:12px 0 0; }
+  h2.session { font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:var(--grey); margin:34px 4px 0; border-bottom:2px solid var(--orange); padding-bottom:6px; }
+  .start h2 { margin:0 0 8px; color:var(--blue); font-size:20px; }
+  .start ol { margin:8px 0 0; padding-left:22px; } .start li { margin:6px 0; }
+  .toc { display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; margin-top:12px; font-size:15.5px; }
+  .toc div b { display:block; color:var(--grey); font-size:13px; letter-spacing:.05em; text-transform:uppercase; margin-bottom:2px; }
+  .toc a { display:block; color:var(--blue); text-decoration:none; padding:5px 0; }
+  .toc a span { color:var(--grey); font-size:13.5px; }
+  .tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  a.btn, button { font:inherit; font-weight:600; border:0; border-radius:10px; padding:10px 15px; background:var(--blue); color:#fff; cursor:pointer; text-decoration:none; display:inline-block; }
+  button:disabled { background:#aab3c0; cursor:default; }
+  a.ghost, button.ghost { background:#fff; color:var(--blue); border:1.5px solid var(--blue); font-weight:600; font-size:15px; padding:8px 12px; }
+  button.quiet { background:none; color:var(--grey); border:0; text-decoration:underline; font-weight:400; font-size:14.5px; padding:8px 4px; }
+
+  section.lab { scroll-margin-top:8px; border-top:6px solid var(--orange); }
+  .labhead { display:flex; align-items:center; gap:14px; margin:2px 0 8px; }
+  /* Lab badge: big and darker orange so white text stays readable (BC, 11/24) */
+  .badge { background:#C55A11; color:#fff; font-weight:800; border-radius:10px; padding:8px 16px; font-size:22px; letter-spacing:.05em; line-height:1.1; white-space:nowrap; box-shadow:0 2px 6px rgba(197,90,17,.35); }
+  .labhead h3 { margin:0; font-size:23px; color:var(--navy); line-height:1.2; }
+  .meta { color:var(--grey); font-size:14.5px; margin:2px 0 10px; }
+  .why { background:var(--pale); border-radius:10px; padding:10px 12px; margin:0 0 14px; color:#12305a; }
+  .why b { color:var(--navy); }
+  ol.steps { list-style:none; margin:0; padding:0; counter-reset:step; }
+  ol.steps > li { counter-increment:step; position:relative; padding:0 0 6px 44px; margin:18px 0 0; }
+  ol.steps > li::before { content:counter(step); position:absolute; left:0; top:-2px; width:30px; height:30px; border-radius:50%; background:var(--navy); color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; }
+  ol.steps > li > p:first-child { margin-top:0; }
+  ol.steps p { margin:6px 0; }
+  .hint { color:var(--grey); font-size:15px; }
+  .sample { background:#f7f8fa; border:1px solid var(--line); border-left:4px solid var(--navy); border-radius:8px; padding:10px 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:14px; white-space:pre-wrap; overflow-wrap:anywhere; margin:8px 0; }
+  .quote { background:#f7f8fa; border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:0 0 6px; }
+  .quote ul { margin:6px 0 0; padding-left:20px; } .quote li { margin:3px 0; }
+  label.f { display:block; font-weight:600; font-size:15px; margin:10px 0 3px; }
+  input[type=text], input[type=number], textarea, select { font:inherit; font-size:16px; width:100%; padding:9px 10px; border:1.5px solid var(--field); border-radius:8px; background:#fff; color:var(--ink); }
+  textarea { min-height:46px; resize:vertical; line-height:1.4; overflow:hidden; }
+  input.short { width:110px; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--orange); outline-offset:1px; border-color:var(--orange); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+  .row > div { flex:1 1 150px; }
+  [data-line] .row { gap:10px; flex-wrap:nowrap; } [data-line] .row > div { flex:0 1 auto; } [data-line] input.short { width:86px; } [data-line] .countbtn { padding:10px 12px; white-space:nowrap; }
+  [data-line] label.f { white-space:nowrap; }
+  .item { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:10px 0; }
+  .item .t { font-weight:600; }
+  .seg { display:inline-flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+  .seg label { cursor:pointer; }
+  .seg input { position:absolute; opacity:0; pointer-events:none; }
+  .seg span { display:inline-block; border:1.5px solid var(--field); border-radius:8px; padding:7px 13px; font-weight:600; font-size:15px; background:#fff; min-width:44px; text-align:center; }
+  .seg input:checked + span { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .seg input:focus-visible + span { outline:2px solid var(--orange); outline-offset:1px; }
+  .checks label { display:flex; gap:9px; align-items:flex-start; margin:7px 0; font-size:16px; cursor:pointer; }
+  .checks input { width:20px; height:20px; margin-top:3px; flex:none; accent-color:var(--navy); }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin:8px 0; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:7px 8px; font-size:13.5px; vertical-align:bottom; }
+  td { border:1px solid var(--line); padding:7px 8px; vertical-align:top; }
+  tr.total td { font-weight:700; background:#f7f8fa; }
+  td input[type=text] { padding:6px 7px; min-width:74px; }
+  .scroll { overflow-x:auto; }
+  .tok { display:flex; flex-wrap:wrap; gap:3px; margin:8px 0 2px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:14px; }
+  .tok span { padding:2px 3px; border-radius:4px; white-space:pre; }
+  .tok span:nth-child(4n+1) { background:#DCE9F7; } .tok span:nth-child(4n+2) { background:#FBE3D0; } .tok span:nth-child(4n+3) { background:#E4F1E0; } .tok span:nth-child(4n) { background:#EADDF3; }
+  .ok { color:var(--green); font-weight:700; } .no { color:var(--red); font-weight:700; }
+  .note { background:#EFE6F6; color:var(--purple); border-radius:8px; padding:9px 11px; margin-top:10px; font-weight:600; font-size:15.5px; }
+  .note.warn { background:#F9E3E3; color:var(--red); }
+  details.take { margin-top:18px; border-top:1px dashed var(--line); padding-top:10px; }
+  details.take summary { cursor:pointer; color:var(--purple); font-weight:700; }
+  details.take div { background:#EFE6F6; color:#3d1a5c; border-radius:8px; padding:10px 12px; margin-top:8px; }
+  .later { color:var(--grey); font-size:15px; margin-top:14px; }
+  .saved { color:var(--green); font-size:14px; min-height:20px; margin-top:6px; }
+  footer { text-align:center; color:var(--grey); font-size:13px; margin-top:28px; }
+  #copyBox { display:none; margin-top:10px; min-height:180px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:13px; }
+  @media (max-width:520px) { .toc { grid-template-columns:1fr; } .labhead h3 { font-size:20px; } .badge { font-size:19px; padding:7px 13px; } ol.steps > li { padding-left:40px; } }
+  @media print {
+    body { background:#fff; font-size:11.5pt; }
+    nav.pages, .tools, .noprint, button, details.take:not([open]) { display:none !important; }
+    main { max-width:none; padding:0; }
+    .card { border:0; padding:0; margin:0 0 14pt; }
+    section.lab { break-before:page; } section.lab.first { break-before:auto; }
+    header.top { background:none; color:#000; padding:0 0 8pt; } header.top h1 { color:var(--navy); }
+    ol.steps > li, .item, table { break-inside:avoid; }
+    input, textarea, select { border:1px solid #888 !important; }
+    .scroll { overflow:visible; }
+  }
+  .badge.more { background:var(--grey); font-size:14px; padding:8px 12px; box-shadow:none; }
+  p.moreintro { margin:10px 4px 0; color:var(--grey); }
+  @media print { p.moreintro { margin:0 0 8pt; } }
+  /* on a phone the two boxes and the Count button did not fit on one line and pushed the page 77px too wide (found 11/27 at 375px) */
+  @media (max-width:520px) { [data-line] .row { flex-wrap:wrap; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="where">On your own</div>
+  <h1>Start your own pilot page</h1>
+  <p>AI Demystified for Tech Leaders · Kettlewick is a made-up shop</p>
+</header>
+<nav class="pages"><a href="./">All labs</a><a href="rag.html">Lab 1</a><a href="mcp.html">Lab 2</a><a href="score.html">Lab 3</a><a href="./#more">More to try</a></nav>
+<main>
+
+<section class="card lab" id="pilot" data-lab="On your own: Start your own pilot page">
+  <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>Start your own pilot page</h3></div>
+  <p class="meta">On your own · this one goes home with you</p>
+  <p class="why"><b>Why:</b> You start a pilot page: a one-page plan for trying one real AI idea from your organization in one small area first. Then you see whether any part of it is still unanswered.</p>
+  <ol class="steps">
+    <li>
+      <p><b>Pick one real AI idea</b> from your organization: something proposed, or something already running. There is no chatbot in this lab, and your answers stay on your device. Describe the idea in general terms.</p>
+      <label class="f" for="l10i">The idea</label><input type="text" id="l10i" data-k="l10.idea" data-label="The idea">
+    </li>
+    <li>
+      <p><b>Fill in four lines.</b> Leave a line empty if you cannot answer it.</p>
+      <label class="f" for="l10a">Business problem <span class="hint" style="font-weight:400">· what is going wrong today, in one sentence?</span></label><textarea id="l10a" rows="2" data-k="l10.problem" data-label="Business problem"></textarea>
+      <label class="f" for="l10b">Scope <span class="hint" style="font-weight:400">· which one workflow?</span></label><input type="text" id="l10b" data-k="l10.scope" data-label="Scope">
+      <label class="f" for="l10c">Owner <span class="hint" style="font-weight:400">· one person (a name or a job title)</span></label><input type="text" id="l10c" data-k="l10.owner" data-label="Owner">
+      <label class="f" for="l10d">Success measure <span class="hint" style="font-weight:400">· which number, from what to what?</span></label><input type="text" id="l10d" data-k="l10.measure" data-label="Success measure">
+    </li>
+    <li>
+      <label class="f" style="margin-top:0">Which line could you not fill in?</label>
+      <div class="seg" data-label="The line I could not fill in">
+        <label><input type="radio" name="l10.stuck" value="Business problem"><span>Business problem</span></label>
+        <label><input type="radio" name="l10.stuck" value="Scope"><span>Scope</span></label>
+        <label><input type="radio" name="l10.stuck" value="Owner"><span>Owner</span></label>
+        <label><input type="radio" name="l10.stuck" value="Success measure"><span>Success measure</span></label>
+        <label><input type="radio" name="l10.stuck" value="None"><span>None</span></label>
+      </div>
+    </li>
+  </ol>
+  <p class="later"><b>Already have a pilot page?</b> Do not start a new one. Answer the Risk question from Lab 3 for your existing pilot, and write one line for what a single item will cost to run.</p>
+  <details class="take"><summary>Takeaway (open when you have finished)</summary><div>Any line you could not fill in is your first question when you get back.</div></details>
+  <p class="later noprint"><b>Take the rest home.</b> The <a href="handout.pdf" target="_blank" rel="noopener">takeaway handout</a> has all seven pilot lines, the four questions from Lab 3, the eight questions to ask in your next AI meeting, and a plain-language glossary.</p>
+</section>
+
+<div class="card noprint">
+  <b>Keep your answers.</b> They are saved on this device as you type.
+  <div class="tools" style="margin-top:8px">
+    <button class="ghost" data-act="copy">Copy my answers from this lab</button>
+    <a class="btn ghost" href="./#keep">All labs page: save or copy all your answers</a>
+  </div>
+  <div class="saved" id="status"></div>
+  <textarea id="copyBox" readonly aria-label="Your answers as text"></textarea>
+</div>
+
+<footer>Your answers are saved only in this browser on this device. Nothing you type is sent anywhere.<br>For educational use only by the attendees of our workshops.<br>© 2026 Brent C. Laster &amp; Tech Skills Transformations LLC</footer>
+</main>
+<script type="module" src="labs.js"></script>
+</body>
+</html>

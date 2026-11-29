@@ -166,7 +166,7 @@ d.c.setFillColor(NAVY); d.c.setFont("Helvetica-Bold", 20); d.c.drawString(M, d.y
 qs = 78; top = d.y
 tw = W - qs - 16
 d.para("There are <b>three short labs</b>: two in session 1 and one in session 2. We do them one at a time during the session; each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. <b>Four more</b>, on pages 5 to 8, are for you to try on your own afterwards. Labs 1 and 2, and the security lab, also have their own page on the lab site, where you press the buttons to run the lab; you write your answers here.", BODY, w=tw, after=5)
-d.para("<b>How to fill this in:</b> type into the shaded boxes, or print it and write on it. The same labs are on the lab page, where most of them have something to press or copy:", BODY, w=tw, after=3)
+d.para("<b>How to fill this in:</b> type into the shaded boxes, or print it and write on it. The same labs are online, each on a page of its own, where most of them have something to press or copy:", BODY, w=tw, after=3)
 d.para(f"<b>{SITE}</b> &nbsp;— or scan the code. If your work laptop blocks it, use your phone.", BODY, w=tw, after=8)
 d.qr(SITE, W - qs, top - qs, qs)
 d.y = min(d.y, top - qs - 6)
@@ -180,7 +180,7 @@ d.table([64, 250, 150, 44], ["", "Lab", "You need", "Page"], [
     [("b", "Session 2"), "<b>Lab 3</b> · Score the proposal", "Nothing", "4", 24],
     [("b", "On your own"), "Teach it your rules", "Any chatbot", "5", 24],
     [("b", ""), "See the top AI security risk", "The security lab page and any chatbot", "6", 24],
-    [("b", ""), "Estimate the tokens", "The lab page", "7", 24],
+    [("b", ""), "Estimate the tokens", "Its lab page", "7", 24],
     [("b", ""), "Start your own pilot page", "Nothing", "8", 24],
     [("b", ""), "Takeaways, one for each lab", "", "9", 24],
 ], x=0, after=10)
@@ -210,7 +210,7 @@ d.new_page(S1)
 d.lab(2, "Manage the agent", "On your own · uses the Lab 2 page on a phone or laptop",
       "An AI agent can take actions, not only write text. What you connect it to decides what it <i>can</i> reach (MCP is a standard way to connect it). Your policy decides what it <i>may</i> do on its own. Here you see the first, then decide the second.")
 top = d.y; qs = 78; tw = W - qs - 16
-d.para(f"<b>Open the Lab 2 page:</b> {SITE}/mcp.html — or scan the code, or tap <b>Lab 2: Manage the agent</b> at the top of the lab page.", BODY, w=tw, after=5)
+d.para(f"<b>Open the Lab 2 page:</b> {SITE}/mcp.html — or scan the code, or tap <b>Lab 2</b> on the lab page.", BODY, w=tw, after=5)
 d.para("The Lab 2 page has <b>five lettered boxes (A to E)</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
 d.qr(SITE + "/mcp.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(4)
 d.boxed("<b>The ticket:</b> <i>“I was charged twice for order 1182. Please refund one charge.”</i>", BODY, SAMPLE, bar=NAVY, after=6)
@@ -254,17 +254,17 @@ d.field(None, "l9_condition", h=26, multiline=True)
 
 # ---------------- page 5: on your own: Teach it your rules ----------------
 d.new_page(MORE)
-d.lab("ON YOUR OWN", "Teach it your rules", "On your own · uses any chatbot (ChatGPT, Copilot, Gemini, Claude) and the lab page",
+d.lab("ON YOUR OWN", "Teach it your rules", "On your own · uses any chatbot (ChatGPT, Copilot, Gemini, Claude) and its lab page",
       "Every company has its own rules for what matters most, and the AI cannot guess them. Here you see what happens when you just ask, then when you show it a few examples.")
 top = d.y; qs = 72; tw = W - qs - 16
-d.para(f"<b>The two messages you send are long.</b> Copy them from “Teach it your rules” on the lab page: {SITE}/#rules — or scan the code. Write your answers here.", BODY, w=tw, after=5)
-d.qr(SITE + "/#rules", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs + 2); d.gap(2)
+d.para(f"<b>The two messages you send are long.</b> Copy them from its lab page: {SITE}/rules.html — or scan the code. Write your answers here.", BODY, w=tw, after=5)
+d.qr(SITE + "/rules.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs + 2); d.gap(2)
 d.step("<b>Guess first.</b> Read this ticket:", after=4)
 d.boxed("<i>“The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!”</i>", TD, SAMPLE, x=IND, bar=NAVY, after=4)
 d.radios("The priority I would give it", "l3r_mine", ["P1", "P2", "P3", "P4"], after=2)
 d.radios("The priority I think the AI will give it", "l3r_guess", ["P1", "P2", "P3", "P4"], after=0)
 d.para("The same four levels the AI is given: <b>P1</b> = Critical &nbsp;·&nbsp; <b>P2</b> = High &nbsp;·&nbsp; <b>P3</b> = Medium &nbsp;·&nbsp; <b>P4</b> = Low", SMALL, x=IND, after=6)
-d.step("<b>Just ask.</b> Open a <b>new chat</b>. Copy the first message (“Just ask”) from the lab page and send it. Write the AI’s five answers in the <b>Just ask</b> column in step 5.", after=5)
+d.step("<b>Just ask.</b> Open a <b>new chat</b>. Copy the first message (“Just ask”) from its lab page and send it. Write the AI’s five answers in the <b>Just ask</b> column in step 5.", after=5)
 d.step("<b>Now see Kettlewick’s rules.</b> These are the rules the company actually uses:", after=3)
 for r in ["Any mention of <b>another shop</b> is <b>P1</b>, even when the customer is happy.",
           "A <b>damaged item under $100</b> is <b>P4</b>. (A free replacement goes out automatically.)",
@@ -299,10 +299,10 @@ d.inline([("Which chatbot did you use?", "l5_which", 200)], after=14)
 
 # ---------------- page 7: on your own: Estimate the tokens ----------------
 d.new_page(MORE)
-d.lab("ON YOUR OWN", "Estimate the tokens", "On your own · uses the lab page (or platform.openai.com/tokenizer)",
+d.lab("ON YOUR OWN", "Estimate the tokens", "On your own · uses its lab page (or platform.openai.com/tokenizer)",
       "AI is billed by the “token”: a piece of a word. Here you find out how many tokens three short lines are cut into, and why a short line can cost more than a long one.")
 d.step("<b>Estimate first.</b> For each line in the table, write how many tokens you think it takes. Line C is the shortest of the three.")
-d.step(f"<b>Then count.</b> On the lab page ({SITE}), go to “Estimate the tokens” near the bottom, type your estimate and press <b>Count the tokens</b>. Write the real count beside it.", after=3)
+d.step(f"<b>Then count.</b> On its lab page ({SITE}/tokens.html), type your estimate and press <b>Count the tokens</b>. Write the real count beside it.", after=3)
 d.para("No lab page? Open platform.openai.com/tokenizer, type each line in exactly, and read the number under “Tokens”.", SMALL, x=IND, after=8)
 d.table([22, 300, 66, 80], ["", "The line", "Estimate", "Tokens"], [
     [("b", "A"), "My blender arrived broken. Please send a replacement.<br/><font size=9 color='#4A5360'>A customer’s message in English</font>", ("f", "l1_a_guess"), ("f", "l1_a_count"), 38],

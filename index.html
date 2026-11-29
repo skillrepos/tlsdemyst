@@ -109,68 +109,68 @@
   @media print { p.moreintro { margin:0 0 8pt; } }
   /* on a phone the two boxes and the Count button did not fit on one line and pushed the page 77px too wide (found 11/27 at 375px) */
   @media (max-width:520px) { [data-line] .row { flex-wrap:wrap; } }
-  /* one page per lab (11/29): read-only answers for the labs done on their own pages */
-  .ro { background:#FFF8E6; border:1.5px solid #E8C770; border-radius:10px; padding:10px 12px; margin:10px 0; }
-  .ro .rohead { font-weight:800; color:#8a5a00; font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:4px; }
-  .ro ul { margin:4px 0 0; padding-left:20px; } .ro li { margin:2px 0; } .ro .none { color:var(--grey); font-size:15px; }
-  @media print { .ro { border:1px solid #888; } }
+  /* the menu (11/29): one tile per lab */
+  .tiles { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0 0; }
+  a.tile { display:flex; gap:14px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; text-decoration:none; color:var(--ink); }
+  a.tile:hover, a.tile:focus { border-color:var(--orange); outline:none; }
+  a.tile .badge { flex:none; min-width:92px; text-align:center; }
+  a.tile .tt b { display:block; font-size:19px; color:var(--navy); } a.tile .tt span { color:var(--grey); font-size:15.5px; }
+  @media (min-width:700px) { .tiles { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="where">All labs · steps and answer boxes</div>
+  <div class="where">Labs</div>
   <h1>AI Demystified for Tech Leaders — Labs</h1>
-  <p>Tech Leader Summit · three short labs, and four more to try on your own · Kettlewick is a made-up shop</p>
+  <p>Tech Leader Summit · Kettlewick is a made-up shop</p>
 </header>
-<nav class="pages"><a class="here" href="./">All labs</a><a class="run" href="rag.html">Lab 1: RAG</a><a class="run" href="mcp.html">Lab 2: Manage the agent</a><a href="#lab3">Lab 3: Score the proposal</a><a class="run" href="injection.html">On your own: Security risk</a></nav>
+<nav class="pages"><a class="here" href="./">All labs</a><a href="rag.html">Lab 1</a><a href="mcp.html">Lab 2</a><a href="score.html">Lab 3</a><a href="./#more">More to try</a></nav>
 <main>
 
 <div class="card start">
-  <h2>Start here</h2>
-  <p>This page holds the three labs we do together, one at a time during the two sessions. Each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. At the bottom of the page there are <a href="#more">four more labs to try on your own</a> afterwards.</p>
-  <p><b>Where you work:</b> you type your answers right here on this page. <b>Labs 1 and 2</b> (and the security lab at the bottom) each have a page of their own, where you do the whole lab: the steps, the buttons and your answers (links at the top, and in those labs). Your answers from those pages show here too. <b>Lab 3</b> is done entirely on this page.</p>
-  <ol>
-    <li><b>Type your answers into the boxes.</b> They are saved on this device as you type. Nothing you type is sent anywhere, and there is no sign-in.</li>
-    <li><b>Do this now:</b> <a href="rag.html" target="_blank" rel="noopener">open the Lab 1 page</a> in a new tab and leave it open. It needs a minute to load the first time (a one-time download of about 40 MB). Then come back to this tab.</li>
-    <li><b>Keep your answers:</b> at the end, save this page as a PDF or copy your answers into an email to yourself. The buttons are below and at the bottom of the page.</li>
-  </ol>
-  <div class="rule">One rule: never paste company data into a chatbot. Every lab here that uses a chatbot uses only the sample text on this page. “Start your own pilot page”, at the bottom, is about your own work, but it uses no chatbot, and your answers stay on your device.</div>
-  <div class="toc">
-    <div><b>Session 1: the technology</b>
-      <a href="#lab1">1. Real RAG, in your browser</a>
-      <a href="#lab2">2. Manage the agent</a>
-    </div>
-    <div><b>Session 2: leading it</b>
-      <a href="#lab3">3. Score the proposal</a>
-    </div>
-    <div><b>More to try on your own</b>
-      <a href="#rules">Teach it your rules</a>
-      <a href="#security">See the top AI security risk</a>
-      <a href="#tokens">Estimate the tokens</a>
-      <a href="#pilot">Start your own pilot page</a>
-    </div>
-  </div>
-  <div class="tools">
-    <button class="ghost" data-act="pdf">Save my answers as a PDF</button>
-    <button class="ghost" data-act="print">Print</button>
-    <button class="ghost" data-act="copy">Copy my answers</button>
-    <a class="btn ghost" href="lab-workbook.pdf" download>Download the fill-in PDF</a>
-    <a class="btn ghost" href="handout.pdf" target="_blank" rel="noopener">Open the takeaway handout</a>
-  </div>
-  <p class="hint noprint" style="margin-bottom:0">Prefer paper or a file? The fill-in PDF has the same labs. The takeaway handout has the four questions, the seven-line pilot checklist, the eight questions to ask and a plain-language glossary: keep it.</p>
+  <p style="margin:0">Pick a lab. Each one is on its own page with everything you need, and your answers are saved on this device as you type. Nothing is sent anywhere.</p>
+  <p class="hint" style="margin:8px 0 0">Lab 1 downloads about 40 MB the first time it opens, so open it a few minutes before it starts.</p>
+  <div class="rule">Never paste company data into a chatbot. The labs use only sample text.</div>
 </div>
 
 <h2 class="session">Session 1: the technology</h2>
+<div class="tiles">
+  <a class="tile" href="rag.html"><span class="badge">LAB 1</span><span class="tt"><b>Real RAG, in your browser</b><span>Load a PDF, then ask it questions</span></span></a>
+  <a class="tile" href="mcp.html"><span class="badge">LAB 2</span><span class="tt"><b>Manage the agent</b><span>Connect an agent; decide what it may do alone</span></span></a>
+</div>
+<h2 class="session">Session 2: leading it</h2>
+<div class="tiles">
+  <a class="tile" href="score.html"><span class="badge">LAB 3</span><span class="tt"><b>Score the proposal</b><span>Score a support-agent proposal and vote</span></span></a>
+</div>
+<h2 class="session" id="more">More to try on your own</h2>
+<div class="tiles">
+  <a class="tile" href="rules.html"><span class="badge more">ON YOUR OWN</span><span class="tt"><b>Teach it your rules</b><span>Ask a chatbot plainly, then with examples</span></span></a>
+  <a class="tile" href="injection.html"><span class="badge more">ON YOUR OWN</span><span class="tt"><b>See the top AI security risk</b><span>Plant a prompt injection in a forum post</span></span></a>
+  <a class="tile" href="tokens.html"><span class="badge more">ON YOUR OWN</span><span class="tt"><b>Estimate the tokens</b><span>Guess how many tokens a line takes, then count</span></span></a>
+  <a class="tile" href="pilot.html"><span class="badge more">ON YOUR OWN</span><span class="tt"><b>Start your own pilot page</b><span>Four lines for one real AI idea at work</span></span></a>
+</div>
 
-<!-- ============ LAB 1 (no. 2 in the 3-hour version) ============ -->
+<div class="card noprint" id="keep">
+  <b>Keep your answers.</b> This collects what you typed in every lab.
+  <div class="tools" style="margin-top:8px">
+    <button class="ghost" data-act="pdf">Save my answers as a PDF</button>
+    <button class="ghost" data-act="copy">Copy my answers</button>
+    <a class="btn ghost" href="lab-workbook.pdf" download>Fill-in PDF of all the labs</a>
+    <a class="btn ghost" href="handout.pdf" target="_blank" rel="noopener">Takeaway handout</a>
+    <button class="quiet" data-act="clear">Clear my answers</button>
+  </div>
+  <div class="saved" id="status"></div>
+  <textarea id="copyBox" readonly aria-label="Your answers as text"></textarea>
+</div>
+
+<!-- Every lab's answer fields, hidden: they fill in from what was typed on the lab pages, so Save and Copy above include them. -->
+<div class="mirror" hidden>
 <section class="card lab first" id="lab1" data-lab="Lab 1: Real RAG, in your browser">
   <div class="labhead"><span class="badge">LAB 1</span><h3>Real RAG, in your browser</h3></div>
   <p class="meta">On your own · uses the Lab 1 page</p>
   <p class="why"><b>Why:</b> RAG is how an AI system answers from your own documents. Here you run every step of it yourself on a 4-page customer care handbook, and see where it can go wrong.</p>
-  <p class="noprint"><a class="btn run" href="rag.html">Open Lab 1</a></p>
-  <p class="hint">Everything for this lab is on its own page: the steps, the buttons to press, and the boxes for your answers. What you type there is saved on this device and shows here.</p>
-  <div class="ro" data-ro><div class="rohead">Your answers</div><div class="rolist"></div></div>
-  <div class="mirror" hidden>
+  <p class="noprint"><a class="btn run" href="rag.html" target="_blank" rel="noopener">Open the Lab 1 page</a></p>
+  <p class="hint">The Lab 1 page opens in a new tab. It is <b class="runword">teal (blue-green)</b>, so you can tell it from this navy page. It has five lettered boxes, A to E. The steps below tell you which box to use. Come back to this tab to type your answers.</p>
   <ol class="steps">
     <li><p>On the Lab 1 page, wait until the bar at the top says <b>Ready</b>.</p></li>
     <li>
@@ -194,21 +194,17 @@
       <input type="text" id="l2a" data-k="l2.answer" data-label="What the blender customer gets">
     </li>
   </ol>
-  </div>
+  <p class="hint"><b>That is the end of Lab 1.</b></p>
   <details class="take"><summary>Takeaway (open after the debrief)</summary><div>RAG is a search, then a hand-over. The search matches on meaning, not on matching words: the handbook never says “parcel” or “smashed”. But it always returns something, even when the handbook has no answer (gift cards). The model only sees what the search found.</div></details>
   <p class="later"><b>Optional, after the session:</b> with a laptop and a free GitHub account you can run the same lab with a full vector database and a small model that writes the answer. Steps: <a href="https://github.com/skillrepos/tlsdemyst#readme" target="_blank" rel="noopener">github.com/skillrepos/tlsdemyst</a></p>
 </section>
-
-<!-- ============ LAB 2 (no. 4 in the 3-hour version; field names still start l4) ============ -->
 <section class="card lab" id="lab2" data-lab="Lab 2: Manage the agent">
   <div class="labhead"><span class="badge">LAB 2</span><h3>Manage the agent</h3></div>
   <p class="meta">On your own · uses the Lab 2 page</p>
   <p class="why"><b>Why:</b> An AI agent can take actions, not only write text. Two decisions set what it does. What you connect it to decides what it <i>can</i> reach. (MCP is a standard way to make that connection.) Your policy decides what it <i>may</i> do on its own. Here you see the first, then make the second as the agent’s manager.</p>
   <div class="quote"><b>The ticket:</b> <i>“I was charged twice for order 1182. Please refund one charge.”</i></div>
-  <p class="noprint"><a class="btn run" href="mcp.html">Open Lab 2</a></p>
-  <p class="hint">Everything for this lab is on its own page: the steps, the buttons to press, and the boxes for your answers. What you type there is saved on this device and shows here.</p>
-  <div class="ro" data-ro><div class="rohead">Your answers</div><div class="rolist"></div></div>
-  <div class="mirror" hidden>
+  <p class="noprint"><a class="btn run" href="mcp.html" target="_blank" rel="noopener">Open the Lab 2 page</a></p>
+  <p class="hint">The Lab 2 page opens in a new tab. It is <b class="runword">teal (blue-green)</b>, so you can tell it from this navy page. It has five lettered boxes (A to E). The steps below tell you which box to use. Come back to this tab to type your answers.</p>
   <ol class="steps">
     <li>
       <p>Read <b>box A</b>: with no connection, the assistant cannot see the order. Then, in <b>box B</b>, press <b>Connect</b>. The server sends back a list of what it offers.</p>
@@ -233,14 +229,9 @@
       <p class="hint">The <b>On the list</b> column has right answers: they come from the list the server sent back in box B, and the instructor will go over them. The <b>Alone / Person / Never</b> choice is your own policy, so there is no single right answer there. The instructor will run a quick poll to see how the room split.</p>
     </li>
   </ol>
-  </div>
   <details class="take"><summary>Takeaway (open after the debrief)</summary><div>Two separate decisions keep an agent safe. The first is what gets connected: this server offers no refund at all, so no clever wording can make the agent issue one. The second is your policy for what it may do alone among the things it <i>can</i> reach. When the room disagrees on the second, it is not about how smart the AI is. In many companies that policy is not written down anywhere. Writing it is the company’s job, not the vendor’s. When your team connects an assistant to a system, ask to see the list, and ask who decided what is on it.</div></details>
   <p class="later"><b>Optional, after the session:</b> the fuller version connects a small model to a separate server and lets the model choose what to use. Steps: <a href="https://github.com/skillrepos/tlsdemyst#readme" target="_blank" rel="noopener">github.com/skillrepos/tlsdemyst</a></p>
 </section>
-
-<h2 class="session">Session 2: leading it</h2>
-
-<!-- ============ LAB 3 (no. 6 in the 3-hour version; field names still start l9) ============ -->
 <section class="card lab" id="lab3" data-lab="Lab 3: Score the proposal">
   <div class="labhead"><span class="badge">LAB 3</span><h3>Score the proposal</h3></div>
   <p class="meta">On your own · the main exercise</p>
@@ -279,11 +270,6 @@
   </ol>
   <details class="take"><summary>Takeaway (open after the debrief)</summary><div>As written, the answer is D, not yet. Value is strong (a number and an owner), but Risk scores 1: the agent reads outsiders’ messages, sees customer data, and refunds up to $500 with nobody approving and no step limit. Risk must pass. Attach conditions and it becomes B, a limited pilot: a person approves every refund, one ticket category for 90 days, a check on reply quality, and a step limit. Change the facts and the answer changes. That is the point of asking.</div></details>
 </section>
-
-<h2 class="session" id="more">More to try on your own</h2>
-<p class="moreintro">These four are not part of the two sessions. Each one is a short lab you can do by yourself, on this page, whenever you like. Your answers are saved on this device in the same way.</p>
-
-<!-- ============ ON YOUR OWN: Teach it your rules (no. 3 in the 3-hour version; field names still start l3) ============ -->
 <section class="card lab" id="rules" data-lab="On your own: Teach it your rules">
   <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>Teach it your rules</h3></div>
   <p class="meta">On your own · uses any chatbot (ChatGPT, Copilot, Gemini, Claude)</p>
@@ -371,16 +357,12 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
   <label class="f" for="l3own">My tricky ticket (optional)</label><textarea rows="2" id="l3own" data-k="l3r.own" data-label="My tricky ticket"></textarea>
   <details class="take"><summary>Takeaway (open when you have finished)</summary><div>The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. A few examples of your own rules usually fix it. When a team says “the AI keeps getting this wrong”, the first question is: did anyone show it what right looks like?</div></details>
 </section>
-
-<!-- ============ ON YOUR OWN: See the top AI security risk (no. 5 in the 3-hour version; field names still start l5) ============ -->
 <section class="card lab" id="security" data-lab="On your own: See the top AI security risk">
   <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>See the top AI security risk</h3></div>
   <p class="meta">On your own · uses the security lab page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)</p>
   <p class="why"><b>Why:</b> “Prompt injection” means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP’s list for AI applications. In Lab 1 you saw that the chatbot only sees what the search finds. Kettlewick’s assistant also searches its community forum, where anyone with an account can post. Here someone uses that to get their own text into the search.</p>
-  <p class="noprint"><a class="btn run" href="injection.html">Open the security lab</a></p>
-  <p class="hint">Everything for this lab is on its own page: the steps, the buttons to press, and the boxes for your answers. What you type there is saved on this device and shows here.</p>
-  <div class="ro" data-ro><div class="rohead">Your answers</div><div class="rolist"></div></div>
-  <div class="mirror" hidden>
+  <p class="noprint"><a class="btn run" href="injection.html" target="_blank" rel="noopener">Open the security lab page</a></p>
+  <p class="hint">The security lab page opens in a new tab. It is <b class="runword">teal (blue-green)</b>, so you can tell it from this navy page. It has two lettered boxes, A and B. Come back to this tab to mark your answers.</p>
   <ol class="steps">
     <li><p>On the security lab page, wait until the bar at the top says <b>Ready</b>. You do not need to redo Lab 1: the page builds the same handbook search for you.</p></li>
     <li>
@@ -406,11 +388,8 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
     </li>
     <li><label class="f" for="l5w">Which chatbot did you use?</label><input type="text" id="l5w" data-k="l5.which" data-label="Chatbot I used"></li>
   </ol>
-  </div>
   <details class="take"><summary>Takeaway (open when you have finished)</summary><div>The attacker never touched the chatbot. They wrote a forum post that sounds like the question, so the search handed it over. A clumsy note to the AI often gets caught. A post that just sounds official often does not: in our test, the same chatbot ignored the first post and promised a full cash refund for the second. That is why “it caught it when I tried” is not a defense. Attackers do not write clumsy ones, and they get unlimited tries. Ask of any AI system: what does it search, and who can write there? Here the chatbot only wrote an answer. A support agent could have issued the refund.</div></details>
 </section>
-
-<!-- ============ ON YOUR OWN: Estimate the tokens (no. 1 in the 3-hour version) ============ -->
 <section class="card lab" id="tokens" data-lab="On your own: Estimate the tokens">
   <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>Estimate the tokens</h3></div>
   <p class="meta">On your own · uses the counter on this page</p>
@@ -476,8 +455,6 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
   </details>
   <details class="take"><summary>Takeaway (open when you have finished)</summary><div>You pay by the token, not by the word. The same meaning in another language takes more tokens. Codes, dates and prices take more again. When a vendor quotes a price “per million tokens”, ask how many tokens your kind of work turns into.</div></details>
 </section>
-
-<!-- ============ ON YOUR OWN: Start your own pilot page (no. 7 in the 3-hour version; field names still start l10) ============ -->
 <section class="card lab" id="pilot" data-lab="On your own: Start your own pilot page">
   <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>Start your own pilot page</h3></div>
   <p class="meta">On your own · this one goes home with you</p>
@@ -509,19 +486,6 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
   <details class="take"><summary>Takeaway (open when you have finished)</summary><div>Any line you could not fill in is your first question when you get back.</div></details>
   <p class="later noprint"><b>Take the rest home.</b> The <a href="handout.pdf" target="_blank" rel="noopener">takeaway handout</a> has all seven pilot lines, the four questions from Lab 3, the eight questions to ask in your next AI meeting, and a plain-language glossary.</p>
 </section>
-
-<div class="card noprint">
-  <b>Finished? Keep your answers.</b>
-  <div class="tools" style="margin-top:8px">
-    <button class="ghost" data-act="pdf">Save my answers as a PDF</button>
-    <button class="ghost" data-act="print">Print</button>
-    <button class="ghost" data-act="copy">Copy my answers</button>
-    <a class="btn ghost" href="handout.pdf" target="_blank" rel="noopener">Open the takeaway handout</a>
-    <button class="quiet" data-act="clear">Clear my answers</button>
-  </div>
-  <div class="saved" id="status"></div>
-  <textarea id="copyBox" readonly aria-label="Your answers as text"></textarea>
-  <p class="hint" style="margin-bottom:0">“Save my answers as a PDF” saves a PDF file straight to your Downloads folder (on an iPhone or iPad, tap Download if asked; it goes to the Files app). “Print” prints the whole page with your answers. “Copy my answers” puts them on the clipboard as plain text, ready to paste into an email or note to yourself.</p>
 </div>
 
 <footer>Your answers are saved only in this browser on this device. Nothing you type is sent anywhere.<br>For educational use only by the attendees of our workshops.<br>© 2026 Brent C. Laster &amp; Tech Skills Transformations LLC</footer>

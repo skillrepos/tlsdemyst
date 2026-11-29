@@ -1,5 +1,5 @@
-// AI Demystified for Tech Leaders — the All labs page (three labs, and four to try on your own). Labs 1 and 2 and the security lab
-// are done on their own pages (answers.js saves them in the same place), and show here read-only.
+// AI Demystified for Tech Leaders — the labs. Each lab is a page of its own (score, rules, tokens and pilot use this file;
+// rag, mcp and injection use answers.js). The menu page (index.html) holds every lab's fields hidden, so Save and Copy there get them all.
 // Answers are kept in this browser only (localStorage). Nothing is sent anywhere.
 const KEY = 'tlsdemyst-answers-v1';
 const $ = (id) => document.getElementById(id);
@@ -7,7 +7,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 // ---------- rows that repeat ----------
 const ACTIONS = ['Look up the order', 'List the charges on the order', 'Draft a reply', 'Send the reply', 'Refund $20', 'Refund $500', 'Change the customer’s email address'];
-$('l4rows').innerHTML = ACTIONS.map((a, i) => `
+if ($('l4rows')) $('l4rows').innerHTML = ACTIONS.map((a, i) => `
   <div class="item"><div class="t">${i + 1}. ${a}</div>
     <div class="checks"><label><input type="checkbox" data-k="l4.list.${i}" data-label="${i + 1}. ${a}: on the server's list"><span>On the list</span></label></div>
     <div class="seg" data-label="${i + 1}. ${a}">
@@ -20,7 +20,7 @@ $('l4rows').innerHTML = ACTIONS.map((a, i) => `
 // Teach it your rules (on your own): the five tickets and Kettlewick's rule for each
 const TICKETS = [['Cheaper at another shop (happy)', 'P1'], ['Dented $45 kettle (angry)', 'P4'], ['Change account email (polite)', 'P1'], ['Parcel 12 business days late', 'P2'], ['Charged $89 twice', 'P4']];
 const prio = (name, label) => `<div class="seg" data-label="${label}">${[1, 2, 3, 4].map((n) => `<label><input type="radio" name="${name}" value="P${n}"><span>P${n}</span></label>`).join('')}</div>`;
-$('l3rows').innerHTML = TICKETS.map(([t, rule], i) => `
+if ($('l3rows')) $('l3rows').innerHTML = TICKETS.map(([t, rule], i) => `
   <div class="item"><div class="t">${i + 1}. ${t} · <span class="hint">Kettlewick’s rule: <b>${rule}</b></span></div>
     <div class="hint" style="margin-top:4px">What the AI said: Just ask <span id="l3m.plain.${i}"></span></div>${prio(`l3r.plain.${i}`, `Ticket ${i + 1}, just ask`)}
     <div class="hint">What the AI said: With examples <span id="l3m.ex.${i}"></span></div>${prio(`l3r.ex.${i}`, `Ticket ${i + 1}, with examples`)}
@@ -32,7 +32,7 @@ const QUESTIONS = [
   ['risk', 'Risk', 'What can it see? What can it do without approval? What is the worst it could do if it were tricked?', true],
   ['meas', 'Measurability', 'Is there a baseline today? Can we see a result inside 90 days, on one workflow? (A baseline is today’s number, measured before AI.)', true],
 ];
-$('l9rows').innerHTML = QUESTIONS.map(([k, name, q, gate], i) => `
+if ($('l9rows')) $('l9rows').innerHTML = QUESTIONS.map(([k, name, q, gate], i) => `
   <div class="item"><div class="t">${i + 1}. ${name}${gate ? ' <span style="color:var(--red)">(must pass)</span>' : ''}</div>
     <div>${q}</div>
     <div class="seg" data-label="${name}, score">
@@ -49,7 +49,7 @@ let canSave = true;
 function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(store)); canSave = true; }
   catch { canSave = false; }
-  $('status').textContent = canSave ? 'Saved on this device.' : 'This browser is not saving answers (private mode?). Copy or print them before you close the page.';
+  if ($('status')) $('status').textContent = canSave ? 'Saved on this device.' : 'This browser is not saving answers (private mode?). Copy or print them before you close the page.';
 }
 const fields = () => [...document.querySelectorAll('[data-k]')];
 const radios = () => [...document.querySelectorAll('input[type=radio]')];
@@ -64,36 +64,13 @@ function restore() {
   for (const r of radios()) r.checked = store[r.name] === r.value;
   refresh();
 }
-// one page per lab: on this page, Labs 1 and 2 and the security lab show the answers typed on their own pages, read-only.
-// The fields themselves are kept (hidden) so restore() fills them and Save / Copy include them.
-function linesOf(sec) {
-  const lines = [], seen = new Set();
-  for (const el of sec.querySelectorAll('[data-k], .seg[data-label], .checks[data-label]')) {
-    if (el.dataset.k) {
-      if (el.type === 'checkbox') { if (el.checked) lines.push(el.dataset.label + ': yes'); }
-      else if (el.value.trim()) lines.push(el.dataset.label + ': ' + el.value.trim().replace(/\n/g, '; '));
-    } else {
-      const r = el.querySelector('input[type=radio]:checked');
-      if (r && !seen.has(r.name)) { seen.add(r.name); lines.push(el.dataset.label + ': ' + r.value); }
-    }
-  }
-  return lines;
-}
-function showReadOnly() {
-  for (const ro of document.querySelectorAll('[data-ro]')) {
-    const lines = linesOf(ro.closest('section'));
-    ro.querySelector('.rolist').innerHTML = lines.length ? '<ul>' + lines.map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul>'
-      : '<span class="none">Nothing yet. Open the lab page and type your answers there.</span>';
-  }
-}
 function refresh() {
-  showReadOnly();
   // Estimate the tokens: the count button needs an estimate first
   for (const item of document.querySelectorAll('[data-line]')) {
     item.querySelector('.countbtn').disabled = item.querySelector('.guess').value === '';
   }
   // Lab 3, Score the proposal (fields named l9): a 1 on a question that must pass
-  $('l9gate').hidden = !document.querySelector('input[data-gate]:checked');
+  if ($('l9gate')) $('l9gate').hidden = !document.querySelector('input[data-gate]:checked');
   // Teach it your rules: marks and totals
   if (typeof l3score === 'function' && $('l3res')) l3score();
 }
@@ -132,7 +109,7 @@ for (const item of document.querySelectorAll('[data-line]')) {
   });
 }
 let ownTimer = null;
-$('ownText').addEventListener('input', () => {
+if ($('ownText')) $('ownText').addEventListener('input', () => {
   clearTimeout(ownTimer);
   ownTimer = setTimeout(async () => {
     const text = $('ownText').value;
@@ -205,6 +182,7 @@ function l3score() {
     });
     return done ? `the AI followed the rule on <b>${right} of 5</b>` + (done < 5 ? ` <span class="hint">(${5 - done} not filled in)</span>` : '') : '<span class="hint">no reply yet</span>';
   };
+  if (!$('l3res')) return;
   $('l3res').innerHTML = `Just ask: ${line('plain')} · With examples: ${line('ex')}`;
 }
 
@@ -212,7 +190,17 @@ function l3score() {
 function answersAsText() {
   const out = ['AI Demystified for Tech Leaders — my lab answers', ''];
   for (const lab of document.querySelectorAll('section.lab')) {
-    const lines = linesOf(lab);
+    const lines = [];
+    const seen = new Set();
+    for (const el of lab.querySelectorAll('[data-k], .seg[data-label], .checks[data-label]')) {
+      if (el.dataset.k) {
+        if (el.type === 'checkbox') { if (el.checked) lines.push(el.dataset.label + ': yes'); }
+        else if (el.value.trim()) lines.push(el.dataset.label + ': ' + el.value.trim().replace(/\n/g, '; '));
+      } else {
+        const r = el.querySelector('input[type=radio]:checked');
+        if (r && !seen.has(r.name)) { seen.add(r.name); lines.push(el.dataset.label + ': ' + r.value); }
+      }
+    }
     if (lines.length) out.push(lab.dataset.lab, ...lines.map((l) => '  ' + l), '');
   }
   return out.length > 2 ? out.join('\n') : '';
@@ -251,7 +239,7 @@ document.addEventListener('click', async (e) => {
     document.querySelectorAll('.tok, .res').forEach((el) => { el.innerHTML = ''; });
     document.querySelectorAll('[data-l3paste]').forEach((t) => { t.value = ''; grow(t); });
     l3score();
-    $('copyBox').style.display = 'none';
+    if ($('copyBox')) $('copyBox').style.display = 'none';
     $('status').textContent = 'All answers cleared.';
   }
 });
