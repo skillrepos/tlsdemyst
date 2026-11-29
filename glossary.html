@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — AI Demystified for Tech Leaders</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23002060'/%3E%3C/svg%3E">
+<style>
+  :root { --navy:#002060; --blue:#003366; --orange:#ED7D31; --pale:#DCE9F7; --line:#D9D9D9; --ink:#222; --grey:#5b6470; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color:var(--ink); background:#f5f7fa; font-size:17px; line-height:1.5; }
+  header.top { background:var(--navy); color:#fff; padding:18px 16px 14px; }
+  header.top h1 { margin:0 0 4px; font-size:22px; }
+  header.top p { margin:0; opacity:.9; font-size:15px; }
+  header.top .where { display:inline-block; background:#fff; color:var(--navy); font-weight:700; font-size:13px; letter-spacing:.05em; text-transform:uppercase; border-radius:20px; padding:3px 11px; margin:0 0 8px; }
+  nav.pages { background:#fff; border-bottom:1px solid var(--line); padding:8px 12px; font-size:15px; display:flex; gap:14px; flex-wrap:wrap; }
+  nav.pages a { color:var(--blue); text-decoration:none; padding:4px 0; }
+  nav.pages a.here { font-weight:700; border-bottom:3px solid var(--orange); }
+  nav.pages a::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--navy); margin-right:6px; }
+  main { max-width:780px; margin:0 auto; padding:4px 12px 80px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin:16px 0; }
+  .card p { margin:0 0 10px; } .card p:last-child { margin:0; }
+  .card a { color:var(--blue); font-weight:600; }
+  dl { margin:0; }
+  .term { background:#fff; border:1px solid var(--line); border-left:6px solid var(--orange); border-radius:10px; padding:12px 16px; margin:10px 0; scroll-margin-top:12px; }
+  dt { font-weight:700; font-size:19px; color:var(--navy); }
+  dd { margin:2px 0 0; }
+  footer { text-align:center; color:var(--grey); font-size:13px; margin-top:28px; }
+  @media print { nav.pages { display:none; } body { background:#fff; } .term { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="where">Glossary</div>
+  <h1>AI Demystified for Tech Leaders — Glossary</h1>
+  <p>Tech Leader Summit · the terms from the sessions, in plain language</p>
+</header>
+<nav class="pages"><a href="./">All labs</a><a href="rag.html">Lab 1</a><a href="mcp.html">Lab 2</a><a href="score.html">Lab 3</a><a href="./#more">More to try</a><a href="animations.html">Animations</a><a href="handout.pdf" target="_blank" rel="noopener">Handout</a><a class="here" href="glossary.html">Glossary</a></nav>
+<main>
+
+<div class="card">
+  <p>21 terms you will hear in AI meetings, each in a sentence or two.</p>
+  <p>The same list is in the <a href="handout.pdf" target="_blank" rel="noopener">takeaway handout</a> (a PDF), along with the four-question scorecard, the seven-line pilot checklist and the eight questions to ask.</p>
+</div>
+
+<dl>
+  <div class="term" id="model-llm"><dt>Model / LLM</dt><dd>The trained engine (GPT, Claude, Gemini). Knows only its training, unless connected to a source.</dd></div>
+  <div class="term" id="assistant"><dt>Assistant</dt><dd>A chat product wrapped around a model (ChatGPT, the Claude app, the Gemini app).</dd></div>
+  <div class="term" id="copilot"><dt>Copilot</dt><dd>Where the AI sits: inside a tool you already use. Ask who presses “go”: the person or the AI?</dd></div>
+  <div class="term" id="agent"><dt>Agent</dt><dd>What the AI does: given a goal and tools, it plans, acts and checks, within the limits you set.</dd></div>
+  <div class="term" id="autonomy-vs-authority"><dt>Autonomy vs. authority</dt><dd>Autonomy: how much an agent decides on its own. Authority: what it may touch. Set them separately.</dd></div>
+  <div class="term" id="skill"><dt>Skill</dt><dd>A job written down once: a folder with the steps, plus the templates and helpers the job needs. It loads only when the job matches. An open format since December 2025. It can carry scripts that run: ask who wrote it.</dd></div>
+  <div class="term" id="rag"><dt>RAG</dt><dd>Retrieval-Augmented Generation: looking up your documents at question time, the “open-book exam”. Improves accuracy but does not guarantee it: a source shows where it looked, not that it is right.</dd></div>
+  <div class="term" id="vector-database"><dt>Vector database</dt><dd>Where documents are indexed by meaning (as “embeddings”), so RAG can find the right passages.</dd></div>
+  <div class="term" id="semantic-layer"><dt>Semantic layer</dt><dd>One agreed meaning per number (say, “refund rate”), written where every report and AI tool reads it.</dd></div>
+  <div class="term" id="fine-tuning"><dt>Fine-tuning</dt><dd>Extra training for a skill, a style or a format. For facts, look them up (RAG) instead.</dd></div>
+  <div class="term" id="mcp"><dt>MCP</dt><dd>Model Context Protocol: an open standard (“USB-C for AI”) for connecting AI apps to tools and data.</dd></div>
+  <div class="term" id="token"><dt>Token</dt><dd>The pieces of words AI reads, writes and bills by. Codes, numbers and other languages take more.</dd></div>
+  <div class="term" id="context-context-window"><dt>Context / context window</dt><dd>Context is everything sent to the model at once; the window is the most it can take.</dd></div>
+  <div class="term" id="caching"><dt>Caching</dt><dd>Sending the same instructions again at a discount. It changes nothing about the answers.</dd></div>
+  <div class="term" id="step-limit"><dt>Step limit</dt><dd>A cap on how many steps an agent may take on one task, so a stuck agent cannot run up the bill.</dd></div>
+  <div class="term" id="inference"><dt>Inference</dt><dd>Running the model: what you pay for each time you use it, as opposed to training it.</dd></div>
+  <div class="term" id="hallucination"><dt>Hallucination</dt><dd>Fluent, confident, wrong. Comes with the design; manage it with good sources and human review.</dd></div>
+  <div class="term" id="prompt-injection"><dt>Prompt injection</dt><dd>Text the AI reads (a ticket, an email, a forum post) that tricks it into following hidden instructions.</dd></div>
+  <div class="term" id="lethal-trifecta"><dt>Lethal trifecta</dt><dd>Private data + outsiders’ content + a way to send things out, in one system (Simon Willison’s term).</dd></div>
+  <div class="term" id="shadow-ai"><dt>Shadow AI</dt><dd>Staff using personal AI tools without approval. Find it; offer an approved option.</dd></div>
+  <div class="term" id="baseline"><dt>Baseline</dt><dd>Today’s number, measured before the pilot starts.</dd></div>
+</dl>
+
+<footer>For educational use only by the attendees of our workshops.<br>© 2026 Brent C. Laster &amp; Tech Skills Transformations LLC</footer>
+</main>
+</body>
+</html>

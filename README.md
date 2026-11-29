@@ -179,6 +179,7 @@ Watch the steps: the model chooses what to ask the server for, reads what comes 
 | `labs.md` | The same labs written out in full |
 | `lab-workbook.pdf` | The same labs as a PDF to type into or print |
 | `handout.pdf` | The takeaway handout |
+| `glossary.html` | The handout's glossary as a web page (linked from the bar at the top of every page) |
 | `rag.html`, `mcp.html`, `injection.html` | The browser pages for Labs 1 and 2 and the security lab |
 | `kettlewick-handbook.pdf` | The sample document used in Lab 1 and the security lab |
 | `codespace/` | The Codespace versions of Labs 1 and 2 |
