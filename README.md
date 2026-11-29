@@ -1,10 +1,10 @@
 # AI Demystified for Tech Leaders — Labs
 
-This repository holds the labs of *AI Demystified for Tech Leaders* (Tech Leader Summit, December 2026): four labs done in the two sessions, and three more to try on your own.
+This repository holds the labs of *AI Demystified for Tech Leaders* (Tech Leader Summit, December 2026): three labs done in the two sessions, and four more to try on your own.
 
 **Open the lab page — https://skillrepos.github.io/tlsdemyst/** — and follow along there. You can type your answers into the page (they stay on your own device), or download the fill-in PDF from it. The takeaway handout is at https://skillrepos.github.io/tlsdemyst/handout.pdf. The same labs are written out in [labs.md](labs.md).
 
-Two of the labs have a page of their own where you run something, and an optional deeper version in a GitHub Codespace. (“Teach it your rules”, one of the three to try on your own, uses any chatbot you already use; its two messages have Copy buttons on the lab page.)
+Two of the labs have a page of their own where you run something, and an optional deeper version in a GitHub Codespace. (“Teach it your rules”, one of the labs to try on your own, uses any chatbot you already use; its two messages have Copy buttons on the lab page.)
 
 - **Lab 1: Real RAG.** You take a 4-page PDF, pull the text out, split it into passages, store the passages in a vector database, and search it with a question — the same steps every RAG system runs.
 - **Lab 2: Manage the agent.** You connect an assistant to a system through MCP (the Model Context Protocol), see the list of things the system offers, use them, and find out what happens when you ask for something that is not on the list. Then, as the agent's manager, you decide which actions it may take on its own.
@@ -27,9 +27,9 @@ There are two ways to do each lab. Both ways use the same made-up data and get t
 
 - **Lab 1:** open **https://skillrepos.github.io/tlsdemyst/rag.html** (or tap **Lab 1: RAG** at the top of the lab page) and work through the five boxes on the page.
 - **Lab 2:** open **https://skillrepos.github.io/tlsdemyst/mcp.html** (or tap **Lab 2: Manage the agent** at the top) and work through its five boxes.
-- **Lab 3:** open **https://skillrepos.github.io/tlsdemyst/injection.html** (or tap **Lab 3: Prompt injection** at the top) and work through its two boxes. It builds the same handbook search as Lab 1 by itself, so Lab 1 does not need to be open.
+- **Security lab (on your own):** open **https://skillrepos.github.io/tlsdemyst/injection.html** (or tap **On your own: Security risk** at the top) and work through its two boxes. It builds the same handbook search as Lab 1 by itself, so Lab 1 does not need to be open.
 
-The Lab 1, Lab 2 and Lab 3 pages are **teal**; the main lab page is **navy**, so you can tell them apart.
+The Lab 1 and Lab 2 pages and the security lab page are **teal**; the main lab page is **navy**, so you can tell them apart.
 
 The first visit to the Lab 1 page downloads about 25–40 MB (the small model that turns text into numbers, and the code that runs it). After that it is saved on your device. Nothing you type leaves your device.
 
@@ -175,12 +175,12 @@ Watch the steps: the model chooses what to ask the server for, reads what comes 
 
 | File or folder | What it is |
 |---|---|
-| `index.html` | The lab page: the four labs, then the three to try on your own, with boxes to type answers into. Answers are saved in your own browser and are not sent anywhere. |
+| `index.html` | The lab page: the three labs, then the four to try on your own, with boxes to type answers into. Answers are saved in your own browser and are not sent anywhere. |
 | `labs.md` | The same labs written out in full |
 | `lab-workbook.pdf` | The same labs as a PDF to type into or print |
 | `handout.pdf` | The takeaway handout |
-| `rag.html`, `mcp.html`, `injection.html` | The browser pages for Labs 1, 2 and 3 |
-| `kettlewick-handbook.pdf` | The sample document used in Labs 1 and 3 |
+| `rag.html`, `mcp.html`, `injection.html` | The browser pages for Labs 1 and 2 and the security lab |
+| `kettlewick-handbook.pdf` | The sample document used in Lab 1 and the security lab |
 | `codespace/` | The Codespace versions of Labs 1 and 2 |
 
 ## License

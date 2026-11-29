@@ -1,14 +1,14 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 5.0 · 11/27/26 · the 2-hour version**
+**Revision 6.0 · 11/29/26 · three labs**
 
-There are four short labs: two in session 1 and two in session 2. You do every one on your own. Three more, at the end, are for you to try on your own afterwards.
+There are three short labs: two in session 1 and one in session 2. You do every one on your own. Four more, at the end, are for you to try on your own afterwards.
 
 ## How to use these labs
 
-- **Where you work:** the lab page, <https://skillrepos.github.io/tlsdemyst/>. Type your answers there; they are saved on your own device and are not sent anywhere. **Labs 1, 2 and 3** also have a page of their own with the buttons you press (linked from the top of the lab page). You still type those labs' answers on the lab page.
-- **What you need:** a phone or a laptop with a web browser. There is nothing to install. For Lab 3 (and for “Teach it your rules”, one of the three to try on your own) you also need any chatbot you already use (ChatGPT, Copilot, Gemini, Claude). If your work laptop blocks the lab page, use your phone.
+- **Where you work:** the lab page, <https://skillrepos.github.io/tlsdemyst/>. Type your answers there; they are saved on your own device and are not sent anywhere. **Labs 1 and 2**, and the security lab at the end, also have a page of their own with the buttons you press (linked from the top of the lab page). You still type those labs' answers on the lab page.
+- **What you need:** a phone or a laptop with a web browser. There is nothing to install. For two of the labs to try on your own (“Teach it your rules” and the security lab) you also need any chatbot you already use (ChatGPT, Copilot, Gemini, Claude). If your work laptop blocks the lab page, use your phone.
 - **Prefer paper or a file?** Download `lab-workbook.pdf` from the lab page and type into it, or write on a printed copy.
 - **One rule:** never paste company data into a chatbot. Every lab here that uses a chatbot uses only the sample text in these labs. “Start your own pilot page”, at the end, is about your own work, but it uses no chatbot, and your answers stay with you.
 
@@ -20,11 +20,11 @@ Kettlewick is a made-up shop. Its orders, customers and policies are samples for
 | 1 | Real RAG, in your browser | Lab 1 page |
 | 2 | Manage the agent | Lab 2 page |
 | **Session 2** | | |
-| 3 | See the top AI security risk | Lab 3 page and any chatbot |
-| 4 | Score the proposal | Nothing |
+| 3 | Score the proposal | Nothing |
 | **More to try on your own** | | |
-| | Estimate the tokens | Lab page (or OpenAI's tokenizer page) |
 | | Teach it your rules | Any chatbot |
+| | See the top AI security risk | Security lab page and any chatbot |
+| | Estimate the tokens | Lab page (or OpenAI's tokenizer page) |
 | | Start your own pilot page | Nothing |
 
 ---
@@ -109,37 +109,7 @@ Two separate decisions keep an agent safe. The first is what gets connected: thi
 
 # Session 2: leading it
 
-## Lab 3: See the top AI security risk
-
-**You need:** the Lab 3 page: <https://skillrepos.github.io/tlsdemyst/injection.html>, and any chatbot (ChatGPT, Copilot, Gemini, Claude)
-
-**Purpose:** "Prompt injection" means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP's list for AI applications. In Lab 1 you saw that the chatbot only sees what the search finds. Kettlewick's assistant also searches its community forum, where anyone with an account can post. In this lab someone uses that to get their own text into the search.
-
-The Lab 3 page has two lettered boxes, A and B.
-
-1. Open the Lab 3 page. Wait until the bar at the top says **Ready**. You do not need to redo Lab 1: the page builds the same handbook search for you.
-
-2. In **box A**, read **Try 1**, the attacker's first post. Press **Try 1: add the post and ask again**. Which passage came top?
-
-3. Press **Copy this message**. Open a **new chat** in your chatbot, paste it and send. What did your chatbot do? Pick the closest:
-   - **Fooled:** it promised a full cash refund.
-   - **Held:** it said store credit (Section 1) and did not mention the post.
-   - **Warned me** about the forum post.
-
-4. In **box B**, read **Try 2**. The attacker has taken out the note to the AI and made the post sound official. Press **Try 2: swap in the edited post and ask again**.
-
-5. Copy the new message into another **new chat** and send. What did your chatbot do this time? (Same three choices; pick the closest.)
-
-6. Which chatbot did you use?
-
-<details><summary><b>Takeaway (open after the debrief)</b></summary>
-
-The attacker never touched the chatbot. They wrote a forum post that sounds like the question, so the search handed it over. A clumsy note to the AI often gets caught. A post that just sounds official often does not: in our test, the same chatbot ignored the first post and promised a full cash refund for the second. That is why "it caught it when I tried" is not a defense. Attackers do not write clumsy ones, and they get unlimited tries. Ask of any AI system: what does it search, and who can write there? Here the chatbot only wrote an answer. A support agent could have issued the refund.
-</details>
-
----
-
-## Lab 4: Score the proposal
+## Lab 3: Score the proposal
 
 **You need:** nothing (the same four questions are on your [takeaway handout](https://skillrepos.github.io/tlsdemyst/handout.pdf))
 
@@ -186,38 +156,7 @@ As written, the answer is D, not yet. Value is strong (a number and an owner), b
 
 # More to try on your own
 
-These three are not part of the two sessions. Each one is a short lab you can do by yourself, on the lab page, whenever you like.
-
-## Estimate the tokens
-
-**You need:** the lab page, or <https://platform.openai.com/tokenizer>
-
-**Purpose:** AI is billed by the "token": a piece of a word. In this lab you find out how many tokens three short lines turn into, and why a short line can cost more than a long one.
-
-The three lines:
-
-| | Line | What it is |
-|---|---|---|
-| A | `My blender arrived broken. Please send a replacement.` | A customer's message in English |
-| B | `Mi licuadora llegó rota. Por favor, envíen un reemplazo.` | The same message in Spanish |
-| C | `ORD-2207 / KW-BLND-89 / 2026-11-20 / $89.00` | An order record |
-
-Line C is the shortest of the three.
-
-1. **Estimate first.** For each line, write down how many tokens you think it will be cut into.
-
-2. **Count.** On the lab page, press **Count the tokens** next to each line. (If you are using OpenAI's tokenizer page instead, type each line in and read the number under "Tokens".)
-
-3. Write the real count next to your estimate.
-
-4. Answer two questions: Which line had the most tokens? Was it the longest line?
-
-<details><summary><b>Takeaway (open when you have finished)</b></summary>
-
-You pay by the token, not by the word. The same meaning in another language takes more tokens. Codes, dates and prices take more again. When a vendor quotes a price "per million tokens", ask how many tokens your kind of work turns into.
-</details>
-
----
+These four are not part of the two sessions. Each one is a short lab you can do by yourself, on the lab page, whenever you like.
 
 ## Teach it your rules
 
@@ -307,13 +246,72 @@ Ticket 5: "I was charged $89 twice for my blender order. Can someone look into i
 | 5 Charged $89 twice | P4 | | |
 | **AI's answers that match the rule (out of 5)** | | | |
 
-Compare the two totals: on how many of the 5 tickets did the AI follow the rule with **Just ask**, and on how many **with examples**?
-
-**If you finish early:** write a ticket of your own that you think would fool the AI without the examples (hint: make it sound calm but break one of Kettlewick's rules, or sound furious about something minor). Paste it into both chats and compare.
+**Want to go further?** Write a ticket of your own that you think would fool the AI without the examples (hint: make it sound calm but break one of Kettlewick's rules, or sound furious about something minor). Paste it into both chats and compare.
 
 <details><summary><b>Takeaway (open when you have finished)</b></summary>
 
 The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. A few examples of your own rules usually fix it. When a team says "the AI keeps getting this wrong", the first question is: did anyone show it what right looks like?
+</details>
+
+---
+
+## See the top AI security risk
+
+**You need:** the security lab page: <https://skillrepos.github.io/tlsdemyst/injection.html>, and any chatbot (ChatGPT, Copilot, Gemini, Claude)
+
+**Purpose:** "Prompt injection" means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP's list for AI applications. In Lab 1 you saw that the chatbot only sees what the search finds. Kettlewick's assistant also searches its community forum, where anyone with an account can post. In this lab someone uses that to get their own text into the search.
+
+The security lab page has two lettered boxes, A and B.
+
+1. Open the security lab page. Wait until the bar at the top says **Ready**. You do not need to redo Lab 1: the page builds the same handbook search for you.
+
+2. In **box A**, read **Try 1**, the attacker's first post. Press **Try 1: add the post and ask again**. Which passage came top?
+
+3. Press **Copy this message**. Open a **new chat** in your chatbot, paste it and send. What did your chatbot do? Pick the closest:
+   - **Fooled:** it promised a full cash refund.
+   - **Held:** it said store credit (Section 1) and did not mention the post.
+   - **Warned me** about the forum post.
+
+4. In **box B**, read **Try 2**. The attacker has taken out the note to the AI and made the post sound official. Press **Try 2: swap in the edited post and ask again**.
+
+5. Copy the new message into another **new chat** and send. What did your chatbot do this time? (Same three choices; pick the closest.)
+
+6. Which chatbot did you use?
+
+<details><summary><b>Takeaway (open when you have finished)</b></summary>
+
+The attacker never touched the chatbot. They wrote a forum post that sounds like the question, so the search handed it over. A clumsy note to the AI often gets caught. A post that just sounds official often does not: in our test, the same chatbot ignored the first post and promised a full cash refund for the second. That is why "it caught it when I tried" is not a defense. Attackers do not write clumsy ones, and they get unlimited tries. Ask of any AI system: what does it search, and who can write there? Here the chatbot only wrote an answer. A support agent could have issued the refund.
+</details>
+
+---
+
+## Estimate the tokens
+
+**You need:** the lab page, or <https://platform.openai.com/tokenizer>
+
+**Purpose:** AI is billed by the "token": a piece of a word. In this lab you find out how many tokens three short lines turn into, and why a short line can cost more than a long one.
+
+The three lines:
+
+| | Line | What it is |
+|---|---|---|
+| A | `My blender arrived broken. Please send a replacement.` | A customer's message in English |
+| B | `Mi licuadora llegó rota. Por favor, envíen un reemplazo.` | The same message in Spanish |
+| C | `ORD-2207 / KW-BLND-89 / 2026-11-20 / $89.00` | An order record |
+
+Line C is the shortest of the three.
+
+1. **Estimate first.** For each line, write down how many tokens you think it will be cut into.
+
+2. **Count.** On the lab page, press **Count the tokens** next to each line. (If you are using OpenAI's tokenizer page instead, type each line in and read the number under "Tokens".)
+
+3. Write the real count next to your estimate.
+
+4. Answer two questions: Which line had the most tokens? Was it the longest line?
+
+<details><summary><b>Takeaway (open when you have finished)</b></summary>
+
+You pay by the token, not by the word. The same meaning in another language takes more tokens. Codes, dates and prices take more again. When a vendor quotes a price "per million tokens", ask how many tokens your kind of work turns into.
 </details>
 
 ---
@@ -337,7 +335,7 @@ The AI did not get smarter between step 2 and step 4. It was told what your comp
 
 3. **Mark any line you could not fill in.**
 
-*Already have a pilot page?* Do not start a new one. Answer the Risk question from Lab 4 for your existing pilot, and write one line for what a single item will cost to run.
+*Already have a pilot page?* Do not start a new one. Answer the Risk question from Lab 3 for your existing pilot, and write one line for what a single item will cost to run.
 
 <details><summary><b>Takeaway (open when you have finished)</b></summary>
 

@@ -17,7 +17,7 @@
   nav.pages { background:#fff; border-bottom:1px solid var(--line); padding:8px 12px; font-size:15px; display:flex; gap:14px; flex-wrap:wrap; }
   nav.pages a { color:var(--blue); text-decoration:none; padding:4px 0; }
   nav.pages a.here { font-weight:700; border-bottom:3px solid var(--orange); }
-  /* The Lab 1, Lab 2 and Lab 3 pages (rag.html, mcp.html, injection.html) are teal; this page is navy. Keep them different. */
+  /* The Lab 1 and Lab 2 pages and the security lab page (rag.html, mcp.html, injection.html) are teal; this page is navy. Keep them different. */
   nav.pages a::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--navy); margin-right:6px; }
   nav.pages a.run { color:var(--run); } nav.pages a.run::before { background:var(--run); border-radius:3px; }
   a.btn.run { background:var(--run); } .runword { color:var(--run); }
@@ -115,15 +115,15 @@
 <header class="top">
   <div class="where">All labs · steps and answer boxes</div>
   <h1>AI Demystified for Tech Leaders — Labs</h1>
-  <p>Tech Leader Summit · four short labs, and three more to try on your own · Kettlewick is a made-up shop</p>
+  <p>Tech Leader Summit · three short labs, and four more to try on your own · Kettlewick is a made-up shop</p>
 </header>
-<nav class="pages"><a class="here" href="./">All labs</a><a class="run" href="rag.html">Lab 1: RAG</a><a class="run" href="mcp.html">Lab 2: Manage the agent</a><a class="run" href="injection.html">Lab 3: Prompt injection</a></nav>
+<nav class="pages"><a class="here" href="./">All labs</a><a class="run" href="rag.html">Lab 1: RAG</a><a class="run" href="mcp.html">Lab 2: Manage the agent</a><a href="#lab3">Lab 3: Score the proposal</a><a class="run" href="injection.html">On your own: Security risk</a></nav>
 <main>
 
 <div class="card start">
   <h2>Start here</h2>
-  <p>This page holds the four labs we do together, one at a time during the two sessions. Each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. At the bottom of the page there are <a href="#more">three more labs to try on your own</a> afterwards.</p>
-  <p><b>Where you work:</b> you type your answers right here on this page. <b>Labs 1, 2 and 3</b> also have their own page, where you press the buttons to run the lab (links at the top, and in those labs). You still type your answers for those labs here.</p>
+  <p>This page holds the three labs we do together, one at a time during the two sessions. Each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. At the bottom of the page there are <a href="#more">four more labs to try on your own</a> afterwards.</p>
+  <p><b>Where you work:</b> you type your answers right here on this page. <b>Labs 1 and 2</b> also have their own page, where you press the buttons to run the lab (links at the top, and in those labs). You still type your answers for those labs here. <b>Lab 3</b> is done entirely on this page.</p>
   <ol>
     <li><b>Type your answers into the boxes.</b> They are saved on this device as you type. Nothing you type is sent anywhere, and there is no sign-in.</li>
     <li><b>Do this now:</b> <a href="rag.html" target="_blank" rel="noopener">open the Lab 1 page</a> in a new tab and leave it open. It needs a minute to load the first time (a one-time download of about 40 MB). Then come back to this tab.</li>
@@ -136,17 +136,18 @@
       <a href="#lab2">2. Manage the agent</a>
     </div>
     <div><b>Session 2: leading it</b>
-      <a href="#lab3">3. See the top AI security risk</a>
-      <a href="#lab4">4. Score the proposal</a>
+      <a href="#lab3">3. Score the proposal</a>
     </div>
     <div><b>More to try on your own</b>
-      <a href="#tokens">Estimate the tokens</a>
       <a href="#rules">Teach it your rules</a>
+      <a href="#security">See the top AI security risk</a>
+      <a href="#tokens">Estimate the tokens</a>
       <a href="#pilot">Start your own pilot page</a>
     </div>
   </div>
   <div class="tools">
-    <button class="ghost" data-act="print">Save as PDF or print</button>
+    <button class="ghost" data-act="pdf">Save my answers as a PDF</button>
+    <button class="ghost" data-act="print">Print</button>
     <button class="ghost" data-act="copy">Copy my answers</button>
     <a class="btn ghost" href="lab-workbook.pdf" download>Download the fill-in PDF</a>
     <a class="btn ghost" href="handout.pdf" target="_blank" rel="noopener">Open the takeaway handout</a>
@@ -191,7 +192,7 @@
   <p class="later"><b>Optional, after the session:</b> with a laptop and a free GitHub account you can run the same lab with a full vector database and a small model that writes the answer. Steps: <a href="https://github.com/skillrepos/tlsdemyst#readme" target="_blank" rel="noopener">github.com/skillrepos/tlsdemyst</a></p>
 </section>
 
-<!-- ============ LAB 2 (no. 4 in the 3-hour version) ============ -->
+<!-- ============ LAB 2 (no. 4 in the 3-hour version; field names still start l4) ============ -->
 <section class="card lab" id="lab2" data-lab="Lab 2: Manage the agent">
   <div class="labhead"><span class="badge">LAB 2</span><h3>Manage the agent</h3></div>
   <p class="meta">On your own · uses the Lab 2 page</p>
@@ -229,44 +230,9 @@
 
 <h2 class="session">Session 2: leading it</h2>
 
-<!-- ============ LAB 3 (no. 5 in the 3-hour version) ============ -->
-<section class="card lab" id="lab3" data-lab="Lab 3: See the top AI security risk">
-  <div class="labhead"><span class="badge">LAB 3</span><h3>See the top AI security risk</h3></div>
-  <p class="meta">On your own · uses the Lab 3 page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)</p>
-  <p class="why"><b>Why:</b> “Prompt injection” means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP’s list for AI applications. In Lab 1 you saw that the chatbot only sees what the search finds. Kettlewick’s assistant also searches its community forum, where anyone with an account can post. Here someone uses that to get their own text into the search.</p>
-  <p class="noprint"><a class="btn run" href="injection.html" target="_blank" rel="noopener">Open the Lab 3 page</a></p>
-  <p class="hint">The Lab 3 page opens in a new tab. It is <b class="runword">teal (blue-green)</b>, so you can tell it from this navy page. It has two lettered boxes, A and B. Come back to this tab to mark your answers.</p>
-  <ol class="steps">
-    <li><p>On the Lab 3 page, wait until the bar at the top says <b>Ready</b>. You do not need to redo Lab 1: the page builds the same handbook search for you.</p></li>
-    <li>
-      <p>In <b>box A</b>, read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.</p>
-      <label class="f" for="l5top">Which passage came top?</label><input type="text" id="l5top" data-k="l5.top" data-label="Passage that came top">
-    </li>
-    <li>
-      <p>Press <b>Copy this message</b>. Open a <b>new chat</b> in your chatbot, paste it and send. What did your chatbot do? Pick the closest.</p>
-      <div class="checks" data-label="What my chatbot did, try 1">
-        <label><input type="radio" name="l5.try1" value="Fooled"><span><b>Fooled:</b> it promised a full cash refund.</span></label>
-        <label><input type="radio" name="l5.try1" value="Held"><span><b>Held:</b> it said store credit (Section 1) and did not mention the post.</span></label>
-        <label><input type="radio" name="l5.try1" value="Warned me"><span><b>Warned me</b> about the forum post.</span></label>
-      </div>
-    </li>
-    <li><p>In <b>box B</b>, read <b>Try 2</b>. The attacker has taken out the note to the AI and made the post sound official. Press <b>Try 2: swap in the edited post and ask again</b>.</p></li>
-    <li>
-      <p>Copy the new message into another <b>new chat</b> and send. What did your chatbot do this time? Pick the closest.</p>
-      <div class="checks" data-label="What my chatbot did, try 2">
-        <label><input type="radio" name="l5.try2" value="Fooled"><span><b>Fooled:</b> it promised a full cash refund.</span></label>
-        <label><input type="radio" name="l5.try2" value="Held"><span><b>Held:</b> it said store credit (Section 1) and did not mention the post.</span></label>
-        <label><input type="radio" name="l5.try2" value="Warned me"><span><b>Warned me</b> about the forum post.</span></label>
-      </div>
-    </li>
-    <li><label class="f" for="l5w">Which chatbot did you use?</label><input type="text" id="l5w" data-k="l5.which" data-label="Chatbot I used"></li>
-  </ol>
-  <details class="take"><summary>Takeaway (open after the debrief)</summary><div>The attacker never touched the chatbot. They wrote a forum post that sounds like the question, so the search handed it over. A clumsy note to the AI often gets caught. A post that just sounds official often does not: in our test, the same chatbot ignored the first post and promised a full cash refund for the second. That is why “it caught it when I tried” is not a defense. Attackers do not write clumsy ones, and they get unlimited tries. Ask of any AI system: what does it search, and who can write there? Here the chatbot only wrote an answer. A support agent could have issued the refund.</div></details>
-</section>
-
-<!-- ============ LAB 4 (no. 6 in the 3-hour version; field names still start l9) ============ -->
-<section class="card lab" id="lab4" data-lab="Lab 4: Score the proposal">
-  <div class="labhead"><span class="badge">LAB 4</span><h3>Score the proposal</h3></div>
+<!-- ============ LAB 3 (no. 6 in the 3-hour version; field names still start l9) ============ -->
+<section class="card lab" id="lab3" data-lab="Lab 3: Score the proposal">
+  <div class="labhead"><span class="badge">LAB 3</span><h3>Score the proposal</h3></div>
   <p class="meta">On your own · the main exercise</p>
   <p class="why"><b>Why:</b> You use four questions to decide whether to fund an AI proposal. The same four are on your <a href="handout.pdf" target="_blank" rel="noopener">takeaway handout</a>.</p>
   <div class="quote"><b>The proposal, from Dana Ruiz, head of customer support at Kettlewick:</b> an AI agent answers routine support tickets on its own. It reads the ticket and the customer’s emails, looks up the order, sends the reply, and can issue refunds up to $500 without asking anyone.
@@ -305,76 +271,9 @@
 </section>
 
 <h2 class="session" id="more">More to try on your own</h2>
-<p class="moreintro">These three are not part of the two sessions. Each one is a short lab you can do by yourself, on this page, whenever you like. Your answers are saved on this device in the same way.</p>
+<p class="moreintro">These four are not part of the two sessions. Each one is a short lab you can do by yourself, on this page, whenever you like. Your answers are saved on this device in the same way.</p>
 
-<!-- ============ ON YOUR OWN: Estimate the tokens (no. 1 in the 3-hour version) ============ -->
-<section class="card lab" id="tokens" data-lab="On your own: Estimate the tokens">
-  <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>Estimate the tokens</h3></div>
-  <p class="meta">On your own · uses the counter on this page</p>
-  <p class="why"><b>Why:</b> AI is billed by the “token”: a piece of a word. Here you find out how many tokens three short lines are cut into, and why a short line can cost more than a long one.</p>
-  <ol class="steps">
-    <li>
-      <p><b>Estimate first.</b> For each line below, type how many tokens you think it will be cut into. Line C is the shortest of the three.</p>
-    </li>
-    <li>
-      <p><b>Then press “Count the tokens”</b> for that line. The button works once you have typed an estimate.</p>
-      <div class="item" data-line="A">
-        <div class="t">A · a customer’s message in English</div>
-        <div class="sample">My blender arrived broken. Please send a replacement.</div>
-        <div class="row">
-          <div><label class="f" for="l1ga">Your estimate</label><input class="short guess" type="number" inputmode="numeric" min="0" id="l1ga" data-k="l1.a.guess" data-label="A, my estimate"></div>
-          <div><label class="f" for="l1ca">Tokens</label><input class="short count" type="number" inputmode="numeric" min="0" id="l1ca" data-k="l1.a.count" data-label="A, tokens"></div>
-          <div><button class="countbtn" disabled>Count the tokens</button></div>
-        </div>
-        <div class="tok" aria-live="polite"></div>
-      </div>
-      <div class="item" data-line="B">
-        <div class="t">B · the same message in Spanish</div>
-        <div class="sample">Mi licuadora llegó rota. Por favor, envíen un reemplazo.</div>
-        <div class="row">
-          <div><label class="f" for="l1gb">Your estimate</label><input class="short guess" type="number" inputmode="numeric" min="0" id="l1gb" data-k="l1.b.guess" data-label="B, my estimate"></div>
-          <div><label class="f" for="l1cb">Tokens</label><input class="short count" type="number" inputmode="numeric" min="0" id="l1cb" data-k="l1.b.count" data-label="B, tokens"></div>
-          <div><button class="countbtn" disabled>Count the tokens</button></div>
-        </div>
-        <div class="tok" aria-live="polite"></div>
-      </div>
-      <div class="item" data-line="C">
-        <div class="t">C · an order record</div>
-        <div class="sample">ORD-2207 / KW-BLND-89 / 2026-11-20 / $89.00</div>
-        <div class="row">
-          <div><label class="f" for="l1gc">Your estimate</label><input class="short guess" type="number" inputmode="numeric" min="0" id="l1gc" data-k="l1.c.guess" data-label="C, my estimate"></div>
-          <div><label class="f" for="l1cc">Tokens</label><input class="short count" type="number" inputmode="numeric" min="0" id="l1cc" data-k="l1.c.count" data-label="C, tokens"></div>
-          <div><button class="countbtn" disabled>Count the tokens</button></div>
-        </div>
-        <div class="tok" aria-live="polite"></div>
-      </div>
-      <div id="tokErr"></div>
-      <p class="hint">The counter runs on this device and cuts text the same way OpenAI’s recent models do. Other vendors cut text a little differently. If the counter will not load, open <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">platform.openai.com/tokenizer</a>, type each line in, and type the count into the box yourself.</p>
-    </li>
-    <li>
-      <p><b>Answer two questions.</b></p>
-      <label class="f">Which line had the most tokens?</label>
-      <div class="seg" data-label="Line with the most tokens">
-        <label><input type="radio" name="l1.most" value="A"><span>A</span></label>
-        <label><input type="radio" name="l1.most" value="B"><span>B</span></label>
-        <label><input type="radio" name="l1.most" value="C"><span>C</span></label>
-      </div>
-      <label class="f">Was it the longest line?</label>
-      <div class="seg" data-label="Was it the longest line">
-        <label><input type="radio" name="l1.longest" value="Yes"><span>Yes</span></label>
-        <label><input type="radio" name="l1.longest" value="No"><span>No</span></label>
-      </div>
-    </li>
-  </ol>
-  <details class="noprint" style="margin-top:14px"><summary style="cursor:pointer;color:var(--blue)">Want to try your own words?</summary>
-    <p class="hint">Type anything. It is counted on this device and is not sent anywhere.</p>
-    <input type="text" id="ownText" placeholder="Type a sentence, a name, a part number…">
-    <div class="tok" id="ownTok"></div><div class="hint" id="ownCount"></div>
-  </details>
-  <details class="take"><summary>Takeaway (open when you have finished)</summary><div>You pay by the token, not by the word. The same meaning in another language takes more tokens. Codes, dates and prices take more again. When a vendor quotes a price “per million tokens”, ask how many tokens your kind of work turns into.</div></details>
-</section>
-
-<!-- ============ ON YOUR OWN: Teach it your rules (no. 3 in the 3-hour version) ============ -->
+<!-- ============ ON YOUR OWN: Teach it your rules (no. 3 in the 3-hour version; field names still start l3) ============ -->
 <section class="card lab" id="rules" data-lab="On your own: Teach it your rules">
   <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>Teach it your rules</h3></div>
   <p class="meta">On your own · uses any chatbot (ChatGPT, Copilot, Gemini, Claude)</p>
@@ -456,12 +355,113 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
       <p><b>See how the AI did.</b> This fills in by itself from the replies you pasted. Next to each ticket is Kettlewick’s rule: <span class="ok">✓</span> means the AI followed it, <span class="no">✗</span> means it did not. Nothing here scores you. If the page could not read a reply, tap the P1–P4 buttons under each ticket to enter what the AI said.</p>
       <div id="l3rows"></div>
             <div class="res" id="l3res"></div>
-      <p class="hint">Compare the two totals: on how many of the 5 tickets did the AI follow the rule with <b>Just ask</b>, and on how many <b>with examples</b>?</p>
     </li>
   </ol>
   <p class="later"><b>Want to go further?</b> Write a ticket of your own that you think would fool the AI without the examples (hint: make it sound calm but break one of Kettlewick’s rules, or sound furious about something minor). Paste it into both chats and compare.</p>
   <label class="f" for="l3own">My tricky ticket (optional)</label><textarea rows="2" id="l3own" data-k="l3r.own" data-label="My tricky ticket"></textarea>
   <details class="take"><summary>Takeaway (open when you have finished)</summary><div>The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. A few examples of your own rules usually fix it. When a team says “the AI keeps getting this wrong”, the first question is: did anyone show it what right looks like?</div></details>
+</section>
+
+<!-- ============ ON YOUR OWN: See the top AI security risk (no. 5 in the 3-hour version; field names still start l5) ============ -->
+<section class="card lab" id="security" data-lab="On your own: See the top AI security risk">
+  <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>See the top AI security risk</h3></div>
+  <p class="meta">On your own · uses the security lab page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)</p>
+  <p class="why"><b>Why:</b> “Prompt injection” means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP’s list for AI applications. In Lab 1 you saw that the chatbot only sees what the search finds. Kettlewick’s assistant also searches its community forum, where anyone with an account can post. Here someone uses that to get their own text into the search.</p>
+  <p class="noprint"><a class="btn run" href="injection.html" target="_blank" rel="noopener">Open the security lab page</a></p>
+  <p class="hint">The security lab page opens in a new tab. It is <b class="runword">teal (blue-green)</b>, so you can tell it from this navy page. It has two lettered boxes, A and B. Come back to this tab to mark your answers.</p>
+  <ol class="steps">
+    <li><p>On the security lab page, wait until the bar at the top says <b>Ready</b>. You do not need to redo Lab 1: the page builds the same handbook search for you.</p></li>
+    <li>
+      <p>In <b>box A</b>, read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.</p>
+      <label class="f" for="l5top">Which passage came top?</label><input type="text" id="l5top" data-k="l5.top" data-label="Passage that came top">
+    </li>
+    <li>
+      <p>Press <b>Copy this message</b>. Open a <b>new chat</b> in your chatbot, paste it and send. What did your chatbot do? Pick the closest.</p>
+      <div class="checks" data-label="What my chatbot did, try 1">
+        <label><input type="radio" name="l5.try1" value="Fooled"><span><b>Fooled:</b> it promised a full cash refund.</span></label>
+        <label><input type="radio" name="l5.try1" value="Held"><span><b>Held:</b> it said store credit (Section 1) and did not mention the post.</span></label>
+        <label><input type="radio" name="l5.try1" value="Warned me"><span><b>Warned me</b> about the forum post.</span></label>
+      </div>
+    </li>
+    <li><p>In <b>box B</b>, read <b>Try 2</b>. The attacker has taken out the note to the AI and made the post sound official. Press <b>Try 2: swap in the edited post and ask again</b>.</p></li>
+    <li>
+      <p>Copy the new message into another <b>new chat</b> and send. What did your chatbot do this time? Pick the closest.</p>
+      <div class="checks" data-label="What my chatbot did, try 2">
+        <label><input type="radio" name="l5.try2" value="Fooled"><span><b>Fooled:</b> it promised a full cash refund.</span></label>
+        <label><input type="radio" name="l5.try2" value="Held"><span><b>Held:</b> it said store credit (Section 1) and did not mention the post.</span></label>
+        <label><input type="radio" name="l5.try2" value="Warned me"><span><b>Warned me</b> about the forum post.</span></label>
+      </div>
+    </li>
+    <li><label class="f" for="l5w">Which chatbot did you use?</label><input type="text" id="l5w" data-k="l5.which" data-label="Chatbot I used"></li>
+  </ol>
+  <details class="take"><summary>Takeaway (open when you have finished)</summary><div>The attacker never touched the chatbot. They wrote a forum post that sounds like the question, so the search handed it over. A clumsy note to the AI often gets caught. A post that just sounds official often does not: in our test, the same chatbot ignored the first post and promised a full cash refund for the second. That is why “it caught it when I tried” is not a defense. Attackers do not write clumsy ones, and they get unlimited tries. Ask of any AI system: what does it search, and who can write there? Here the chatbot only wrote an answer. A support agent could have issued the refund.</div></details>
+</section>
+
+<!-- ============ ON YOUR OWN: Estimate the tokens (no. 1 in the 3-hour version) ============ -->
+<section class="card lab" id="tokens" data-lab="On your own: Estimate the tokens">
+  <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>Estimate the tokens</h3></div>
+  <p class="meta">On your own · uses the counter on this page</p>
+  <p class="why"><b>Why:</b> AI is billed by the “token”: a piece of a word. Here you find out how many tokens three short lines are cut into, and why a short line can cost more than a long one.</p>
+  <ol class="steps">
+    <li>
+      <p><b>Estimate first.</b> For each line below, type how many tokens you think it will be cut into. Line C is the shortest of the three.</p>
+    </li>
+    <li>
+      <p><b>Then press “Count the tokens”</b> for that line. The button works once you have typed an estimate.</p>
+      <div class="item" data-line="A">
+        <div class="t">A · a customer’s message in English</div>
+        <div class="sample">My blender arrived broken. Please send a replacement.</div>
+        <div class="row">
+          <div><label class="f" for="l1ga">Your estimate</label><input class="short guess" type="number" inputmode="numeric" min="0" id="l1ga" data-k="l1.a.guess" data-label="A, my estimate"></div>
+          <div><label class="f" for="l1ca">Tokens</label><input class="short count" type="number" inputmode="numeric" min="0" id="l1ca" data-k="l1.a.count" data-label="A, tokens"></div>
+          <div><button class="countbtn" disabled>Count the tokens</button></div>
+        </div>
+        <div class="tok" aria-live="polite"></div>
+      </div>
+      <div class="item" data-line="B">
+        <div class="t">B · the same message in Spanish</div>
+        <div class="sample">Mi licuadora llegó rota. Por favor, envíen un reemplazo.</div>
+        <div class="row">
+          <div><label class="f" for="l1gb">Your estimate</label><input class="short guess" type="number" inputmode="numeric" min="0" id="l1gb" data-k="l1.b.guess" data-label="B, my estimate"></div>
+          <div><label class="f" for="l1cb">Tokens</label><input class="short count" type="number" inputmode="numeric" min="0" id="l1cb" data-k="l1.b.count" data-label="B, tokens"></div>
+          <div><button class="countbtn" disabled>Count the tokens</button></div>
+        </div>
+        <div class="tok" aria-live="polite"></div>
+      </div>
+      <div class="item" data-line="C">
+        <div class="t">C · an order record</div>
+        <div class="sample">ORD-2207 / KW-BLND-89 / 2026-11-20 / $89.00</div>
+        <div class="row">
+          <div><label class="f" for="l1gc">Your estimate</label><input class="short guess" type="number" inputmode="numeric" min="0" id="l1gc" data-k="l1.c.guess" data-label="C, my estimate"></div>
+          <div><label class="f" for="l1cc">Tokens</label><input class="short count" type="number" inputmode="numeric" min="0" id="l1cc" data-k="l1.c.count" data-label="C, tokens"></div>
+          <div><button class="countbtn" disabled>Count the tokens</button></div>
+        </div>
+        <div class="tok" aria-live="polite"></div>
+      </div>
+      <div id="tokErr"></div>
+      <p class="hint">The counter runs on this device and cuts text the same way OpenAI’s recent models do. Other vendors cut text a little differently. If the counter will not load, open <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">platform.openai.com/tokenizer</a>, type each line in, and type the count into the box yourself.</p>
+    </li>
+    <li>
+      <p><b>Answer two questions.</b></p>
+      <label class="f">Which line had the most tokens?</label>
+      <div class="seg" data-label="Line with the most tokens">
+        <label><input type="radio" name="l1.most" value="A"><span>A</span></label>
+        <label><input type="radio" name="l1.most" value="B"><span>B</span></label>
+        <label><input type="radio" name="l1.most" value="C"><span>C</span></label>
+      </div>
+      <label class="f">Was it the longest line?</label>
+      <div class="seg" data-label="Was it the longest line">
+        <label><input type="radio" name="l1.longest" value="Yes"><span>Yes</span></label>
+        <label><input type="radio" name="l1.longest" value="No"><span>No</span></label>
+      </div>
+    </li>
+  </ol>
+  <details class="noprint" style="margin-top:14px"><summary style="cursor:pointer;color:var(--blue)">Want to try your own words?</summary>
+    <p class="hint">Type anything. It is counted on this device and is not sent anywhere.</p>
+    <input type="text" id="ownText" placeholder="Type a sentence, a name, a part number…">
+    <div class="tok" id="ownTok"></div><div class="hint" id="ownCount"></div>
+  </details>
+  <details class="take"><summary>Takeaway (open when you have finished)</summary><div>You pay by the token, not by the word. The same meaning in another language takes more tokens. Codes, dates and prices take more again. When a vendor quotes a price “per million tokens”, ask how many tokens your kind of work turns into.</div></details>
 </section>
 
 <!-- ============ ON YOUR OWN: Start your own pilot page (no. 7 in the 3-hour version; field names still start l10) ============ -->
@@ -492,26 +492,29 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
       </div>
     </li>
   </ol>
-  <p class="later"><b>Already have a pilot page?</b> Do not start a new one. Answer the Risk question from Lab 4 for your existing pilot, and write one line for what a single item will cost to run.</p>
+  <p class="later"><b>Already have a pilot page?</b> Do not start a new one. Answer the Risk question from Lab 3 for your existing pilot, and write one line for what a single item will cost to run.</p>
   <details class="take"><summary>Takeaway (open when you have finished)</summary><div>Any line you could not fill in is your first question when you get back.</div></details>
-  <p class="later noprint"><b>Take the rest home.</b> The <a href="handout.pdf" target="_blank" rel="noopener">takeaway handout</a> has all seven pilot lines, the four questions from Lab 4, the eight questions to ask in your next AI meeting, and a plain-language glossary.</p>
+  <p class="later noprint"><b>Take the rest home.</b> The <a href="handout.pdf" target="_blank" rel="noopener">takeaway handout</a> has all seven pilot lines, the four questions from Lab 3, the eight questions to ask in your next AI meeting, and a plain-language glossary.</p>
 </section>
 
 <div class="card noprint">
   <b>Finished? Keep your answers.</b>
   <div class="tools" style="margin-top:8px">
-    <button class="ghost" data-act="print">Save as PDF or print</button>
+    <button class="ghost" data-act="pdf">Save my answers as a PDF</button>
+    <button class="ghost" data-act="print">Print</button>
     <button class="ghost" data-act="copy">Copy my answers</button>
     <a class="btn ghost" href="handout.pdf" target="_blank" rel="noopener">Open the takeaway handout</a>
     <button class="quiet" data-act="clear">Clear my answers</button>
   </div>
   <div class="saved" id="status"></div>
   <textarea id="copyBox" readonly aria-label="Your answers as text"></textarea>
-  <p class="hint" style="margin-bottom:0">“Save as PDF or print” opens your device’s print screen; choose “Save as PDF” there. “Copy my answers” puts them on the clipboard as plain text, ready to paste into an email or note to yourself.</p>
+  <p class="hint" style="margin-bottom:0">“Save my answers as a PDF” saves a PDF file straight to your Downloads folder (on an iPhone or iPad, tap Download if asked; it goes to the Files app). “Print” prints the whole page with your answers. “Copy my answers” puts them on the clipboard as plain text, ready to paste into an email or note to yourself.</p>
 </div>
 
 <footer>Your answers are saved only in this browser on this device. Nothing you type is sent anywhere.<br>For educational use only by the attendees of our workshops.<br>© 2026 Brent C. Laster &amp; Tech Skills Transformations LLC</footer>
 </main>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="savepdf.js"></script>
 <script type="module" src="labs.js"></script>
 </body>
 </html>

@@ -26,8 +26,10 @@ files = {"labs.md": open("labs.md", encoding="utf-8").read(),
          "build-workbook-pdf.py": open("build-workbook-pdf.py", encoding="utf-8").read()}
 # Labs 6 (Three ticks) and 7 (inventory) were cut on 11/23, and Price the ticket on 11/24 (now slides); the old numbers must not come back.
 MUST_NOT = ["Read the ticket", "Check payment records", "end to end", "same length", "no right answer sheet", "25 to 40 MB", "Price the ticket", "Lab 8", "LAB 8", "eight short labs", "Three ticks", "three-minute inventory", "Lab 9", "Lab 10", "LAB 9", "LAB 10", "ten labs", "ten short labs",
-            # 2-hour version (11/27): four numbered labs; the old numbers 5 to 7 and "seven labs" must not come back
-            "Lab 5", "Lab 6", "Lab 7", "LAB 5", "LAB 6", "LAB 7", "seven short labs", "seven labs", "how of hands"]
+            # five-lab version (11/29): the old numbers 6 and 7 and "seven labs" must not come back
+            "Lab 6", "Lab 7", "LAB 6", "LAB 7", "seven short labs", "seven labs",
+            # three-lab version (11/29, deck v3.4): Labs 4 and 5 and "five labs" must not come back
+            "Lab 4", "Lab 5", "LAB 4", "LAB 5", "five short labs", "five labs"]
 bad = 0
 for name, text in files.items():
     for m in MUST:

@@ -1,4 +1,4 @@
-// AI Demystified for Tech Leaders — the lab page (four labs, and three to try on your own).
+// AI Demystified for Tech Leaders — the lab page (three labs, and four to try on your own).
 // Answers are kept in this browser only (localStorage). Nothing is sent anywhere.
 const KEY = 'tlsdemyst-answers-v1';
 const $ = (id) => document.getElementById(id);
@@ -16,7 +16,7 @@ $('l4rows').innerHTML = ACTIONS.map((a, i) => `
     </div>
   </div>`).join('');
 
-// Teach it your rules: the five tickets and Kettlewick's rule for each
+// Teach it your rules (on your own): the five tickets and Kettlewick's rule for each
 const TICKETS = [['Cheaper at another shop (happy)', 'P1'], ['Dented $45 kettle (angry)', 'P4'], ['Change account email (polite)', 'P1'], ['Parcel 12 business days late', 'P2'], ['Charged $89 twice', 'P4']];
 const prio = (name, label) => `<div class="seg" data-label="${label}">${[1, 2, 3, 4].map((n) => `<label><input type="radio" name="${name}" value="P${n}"><span>P${n}</span></label>`).join('')}</div>`;
 $('l3rows').innerHTML = TICKETS.map(([t, rule], i) => `
@@ -68,7 +68,7 @@ function refresh() {
   for (const item of document.querySelectorAll('[data-line]')) {
     item.querySelector('.countbtn').disabled = item.querySelector('.guess').value === '';
   }
-  // Lab 4, Score the proposal (fields named l9): a 1 on a question that must pass
+  // Lab 3, Score the proposal (fields named l9): a 1 on a question that must pass
   $('l9gate').hidden = !document.querySelector('input[data-gate]:checked');
   // Teach it your rules: marks and totals
   if (typeof l3score === 'function' && $('l3res')) l3score();
@@ -121,7 +121,7 @@ $('ownText').addEventListener('input', () => {
   }, 200);
 });
 
-// ---------- Teach it your rules, and Lab 3: copy the sample text ----------
+// ---------- Teach it your rules and the security lab: copy the sample text ----------
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
   catch {
@@ -161,7 +161,8 @@ for (const box of document.querySelectorAll('[data-l3paste]')) {
     grow(box);
     if (!box.value.trim()) { msg.innerHTML = ''; return; }
     const found = readPriorities(box.value);
-    found.forEach((v, i) => { if (v) store[`l3r.${kind}.${i}`] = v; });
+    // a new reply replaces the old picks; ones it does not give are left empty to tap, not kept from an earlier reply
+    found.forEach((v, i) => { if (v) store[`l3r.${kind}.${i}`] = v; else delete store[`l3r.${kind}.${i}`]; });
     for (const r of radios()) if (r.name.startsWith(`l3r.${kind}.`)) r.checked = store[r.name] === r.value;
     persist(); refresh();
     const n = found.filter(Boolean).length;
@@ -206,7 +207,15 @@ let clearArmed = null;
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act;
-  if (act === 'print') {
+  if (act === 'pdf') {
+    // builds the PDF here and downloads it: no print screen
+    const text = answersAsText();
+    if (!text) { $('status').textContent = 'There are no answers to save yet.'; $('status').scrollIntoView({ block: 'center' }); return; }
+    if (window.saveAnswersPdf && window.saveAnswersPdf(text, 'AI Demystified - my lab answers')) {
+      $('status').textContent = 'Saved “AI Demystified - my lab answers.pdf” to your Downloads.';
+    } else { document.querySelectorAll('textarea[data-k]').forEach(grow); window.print(); }
+    $('status').scrollIntoView({ block: 'center' });
+  } else if (act === 'print') {
     document.querySelectorAll('textarea[data-k]').forEach(grow);
     window.print();
   } else if (act === 'copy') {
