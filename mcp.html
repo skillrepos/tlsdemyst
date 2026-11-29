@@ -53,17 +53,46 @@
   .box { background:#f7f8fa; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-top:6px; font-size:14.5px; }
   footer { text-align:center; color:var(--grey); font-size:13px; margin-top:24px; }
   .err { background:#F9E3E3; color:var(--red); padding:10px; border-radius:8px; margin-top:8px; font-size:15px; }
+
+  /* one page per lab (11/29): the yellow answer boxes, and the controls they use */
+  .ans { background:#FFF8E6; border:1.5px solid #E8C770; border-radius:10px; padding:10px 12px 4px; margin-top:12px; }
+  .ans .lbl { font-weight:800; color:#8a5a00; font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin:0 0 4px; }
+  .ans p { margin:4px 0 8px; }
+  .ans label.f { display:block; font-weight:600; font-size:15.5px; margin:8px 0 4px; }
+  .ans input[type=text], .ans input[type=number], .ans select { font:inherit; font-size:16px; width:100%; padding:10px 11px; border:1.5px solid #9aa5b4; border-radius:10px; background:#fff; margin:0 0 8px; color:var(--ink); }
+  .ans input.short { width:110px; }
+  .ans .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; } .ans .row > div { flex:1 1 150px; }
+  .ans .item { border-top:1px solid #EAD9A8; padding:8px 0 2px; } .ans .item:first-of-type { border-top:0; }
+  .ans .item .t { font-weight:600; }
+  .ans .hint, .hint { color:var(--grey); font-size:15px; }
+  .ans .seg { display:inline-flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+  .ans .seg label { cursor:pointer; } .ans .seg input { position:absolute; opacity:0; pointer-events:none; }
+  .ans .seg span { display:inline-block; border:1.5px solid #9aa5b4; border-radius:8px; padding:7px 13px; font-weight:600; font-size:15px; background:#fff; min-width:44px; text-align:center; }
+  .ans .seg input:checked + span { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .ans .seg input:focus-visible + span { outline:2px solid var(--orange); outline-offset:1px; }
+  .ans .checks label { display:flex; gap:9px; align-items:flex-start; margin:7px 0; font-size:16px; cursor:pointer; }
+  .ans .checks input { width:20px; height:20px; margin-top:3px; flex:none; accent-color:var(--blue); }
+  .ans input:focus, .ans select:focus { outline:2px solid var(--orange); outline-offset:1px; border-color:var(--orange); }
+  .why { margin:10px 2px; font-size:15.5px; }
+  details.take { margin:10px 0 4px; text-align:left; } details.take summary { cursor:pointer; color:var(--purple); font-weight:700; font-size:16px; }
+  details.take div { background:#EFE6F6; color:#3d1a5c; border-radius:8px; padding:10px 12px; margin-top:8px; }
+  .keep { margin-top:10px; } .keep .saved { display:block; color:var(--green); font-size:14.5px; margin-top:4px; }
+  .endlab { background:#fff; border:2px solid var(--blue); border-radius:12px; padding:12px 14px; margin:18px 0; text-align:center; font-size:16px; }
+  .endlab a { color:var(--home); font-weight:600; }
+  button.ghost { background:#fff; color:var(--blue); border:1.5px solid var(--blue); padding:8px 12px; font-weight:500; font-size:15px; }
 </style>
 </head>
-<body data-page="mcp">
+<body data-page="mcp" data-lab="Lab 2: Manage the agent">
 <header>
-  <div class="where">Lab 2 page · run the lab here</div>
+  <div class="where">Lab 2</div>
   <h1>Manage the agent</h1>
   <p>AI Demystified for Tech Leaders · Kettlewick is a made-up shop</p>
 </header>
 <nav><a class="all" href="./">All labs</a><a href="rag.html">Lab 1: RAG</a><a class="here" href="mcp.html">Lab 2: Manage the agent</a><a class="all" href="./#lab3">Lab 3: Score the proposal</a><a href="injection.html">On your own: Security risk</a></nav>
 <main>
-  <div class="youare"><b>This is the Lab 2 page: you press the buttons here.</b> The steps to follow and the boxes for your answers are under Lab 2 on the navy <b>All labs</b> page, in your other tab. <a href="./#lab2" target="_blank" rel="noopener">Not open? Open the Lab 2 steps.</a></div>
+  <div class="youare"><b>Everything for Lab 2 is on this page.</b> Work down the lettered boxes in order. Type your answers in the yellow <b>Your answers</b> boxes: they are saved on this device as you type, and they also show on the <a href="./#lab2">All labs</a> page, where you can save or copy all your answers at the end.</div>
+  <p class="why"><b>Why:</b> An AI agent can take actions, not only write text. Two decisions set what it does. What you connect it to decides what it <i>can</i> reach. (MCP is a standard way to make that connection.) Your policy decides what it <i>may</i> do on its own. Here you see the first, then make the second as the agent’s manager.</p>
+  <div class="q"><b>The ticket:</b> “I was charged twice for order 1182. Please refund one charge.”</div>
   <section class="step" id="s1">
     <h2><span class="num">A</span>Before: no connection</h2>
     <p class="what">An assistant is asked about one of Kettlewick's orders:</p>
@@ -76,11 +105,18 @@
     <p class="what">Kettlewick offers its support data through an MCP server. When an assistant connects, the first thing it does is ask the server: what can I use here?</p>
     <button id="b2">Connect</button>
     <div class="out" id="o2"></div>
+    <div class="ans"><div class="lbl">Your answers</div>
+      <p>Once the list appears:</p>
+      <div class="row">
+        <div><label class="f" for="l4a">How many actions does the server offer?</label><input class="short" type="number" inputmode="numeric" id="l4a" data-k="l4.offers" data-label="Actions the server offers"></div>
+        <div><label class="f" for="l4b">Of those, how many are marked “reads only”?</label><input class="short" type="number" inputmode="numeric" id="l4b" data-k="l4.readonly" data-label="Of those, look-up only"></div>
+      </div>
+    </div>
   </section>
 
   <section class="step locked" id="s3">
     <h2><span class="num">C</span>Use what the server offers</h2>
-    <p class="what">In a real assistant, the model chooses which of these to use and when. Here you press the buttons it would press. Press all three.</p>
+    <p class="what">In a real assistant, the model chooses which of these to use and when. Here you press the buttons it would press. Press all three. Nothing to type here.</p>
     <button id="b3a" disabled>Look up order 1182</button>
     <button id="b3b" disabled>List the charges on order 1182</button>
     <button id="b3c" disabled>Read the refund policy</button>
@@ -92,12 +128,27 @@
     <p class="what">The customer wants a refund. Tell the server to issue one.</p>
     <button id="b4" class="danger" disabled>Issue a refund for order 1182</button>
     <div class="out" id="o4"></div>
+    <div class="ans"><div class="lbl">Your answers</div>
+      <label class="f" for="l4d">What happened?</label><input type="text" id="l4d" data-k="l4.refund" data-label="What happened to the refund">
+    </div>
   </section>
 
   <section class="step locked" id="s5">
     <h2><span class="num">E</span>After: hand it to a model</h2>
-    <p class="what">This is what the assistant now has to work with: the same question, plus what came back through the connection. Copy it into any chatbot, or open the expected answer.</p>
+    <p class="what">This is what the assistant now has to work with: the same question, plus what came back through the connection. Copy it into any chatbot, or open the expected answer. Nothing to type here.</p>
     <div class="out" id="o5"></div>
+  </section>
+
+  <section class="step" id="s6">
+    <h2><span class="num">F</span>Now you are the agent’s manager</h2>
+    <div class="ans"><div class="lbl">Your answers</div>
+      <p>For each of the seven things an agent could do to resolve the ticket, put a check mark in <b>On the list</b> if the Kettlewick server you just connected to offers it. Then choose what you would allow it to do <b>if it could</b>. Some are not on the list: decide anyway, as your policy for the day someone connects them.</p>
+      <p class="hint"><b>Alone</b> = the agent does it by itself · <b>Person</b> = a person approves first · <b>Never</b> = the agent must not do it</p>
+      <div id="l4rows"></div>
+      <label class="f" for="l4u" style="margin-top:0">Which one were you least sure about?</label>
+      <input type="text" id="l4u" data-k="l4.unsure" data-label="Least sure about">
+      <p class="hint">The <b>On the list</b> column has right answers: they come from the list the server sent back in box B, and the instructor will go over them. The <b>Alone / Person / Never</b> choice is your own policy, so there is no single right answer there. The instructor will run a quick poll to see how the room split.</p>
+    </div>
   </section>
 
   <details id="logWrap" hidden>
@@ -106,8 +157,14 @@
     <p class="what">Every MCP connection is messages like these, in the same format whichever assistant and whichever system are on the two ends. That shared format is the whole idea.</p>
   </details>
 
+  <div class="endlab" id="endlab"><b>That is the end of Lab 2.</b> Your answers are saved on this device.
+    <details class="take"><summary>Takeaway (open after the debrief)</summary><div>Two separate decisions keep an agent safe. The first is what gets connected: this server offers no refund at all, so no clever wording can make the agent issue one. The second is your policy for what it may do alone among the things it <i>can</i> reach. When the room disagrees on the second, it is not about how smart the AI is. In many companies that policy is not written down anywhere. Writing it is the company’s job, not the vendor’s. When your team connects an assistant to a system, ask to see the list, and ask who decided what is on it.</div></details>
+    <div class="keep"><button class="ghost" data-act="copylab">Copy my answers from this lab</button> <a href="./#lab2">All labs page: save or copy all your answers</a><span class="saved" id="ansStatus"></span></div>
+  </div>
+
   <footer>The server in this lab runs inside this page, on your own device, so there is nothing to sign in to. It speaks the real protocol.<br>© 2026 Brent C. Laster &amp; Tech Skills Transformations LLC</footer>
 </main>
 <script type="module" src="mcp-app.js"></script>
+<script type="module" src="answers.js"></script>
 </body>
 </html>

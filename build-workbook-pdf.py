@@ -195,7 +195,7 @@ d.para("The Lab 1 page has <b>five lettered boxes (A to E)</b>. The steps below 
 d.qr(SITE + "/rag.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(8)
 d.step("Wait until the bar at the top of the Lab 1 page says <b>Ready</b>. (The first visit downloads about 40 MB.)", after=12)
 d.step("Press the button in <b>boxes A, B and C</b>, in order: <b>Read it for me</b> (the page reads the PDF, so you do not need to), <b>Split into passages</b>, and <b>Turn into numbers and store</b>. There is nothing to write down for these three. Just look at what each box shows.", after=16)
-d.step("In <b>box D</b>, press a question button, then <b>Find the closest passages</b>. Do this for all three questions. For each, write which section came top and how strong the page says the match is.", after=8)
+d.step("In <b>box D</b>, press a question button, then <b>Find the closest passages</b>. Do this for all three questions. For each, write which section was the closest match and how strong the page says the match is.", after=8)
 d.table([140, 160, W - IND - 300], ["Question button", "Top passage it found (section)", "How strong is the match?"], [
     ["Blender, 45 days", ("f", "l2_q1_sec"), ("r", "l2_q1_match", ["Strong", "Fair", "Weak"]), 32],
     ["Parcel turned up smashed", ("f", "l2_q2_sec"), ("r", "l2_q2_match", ["Strong", "Fair", "Weak"]), 32],
@@ -289,7 +289,7 @@ d.lab("ON YOUR OWN", "See the top AI security risk", "On your own · uses the se
       "“Prompt injection” means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP’s list for AI applications. Kettlewick’s assistant also searches its community forum, where anyone can post. Here someone uses that to get their own text into the search.")
 d.step("Open the security lab page (skillrepos.github.io/tlsdemyst/injection.html). Wait for <b>Ready</b>. You do not need to redo Lab 1.", after=6)
 d.step("In <b>box A</b>, read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.", after=4)
-d.inline([("Which passage came top?", "l5_top", 230)], after=6)
+d.inline([("Which passage was the closest match?", "l5_top", 260)], after=6)
 d.step("Press <b>Copy this message</b>, paste it into a <b>new chat</b> in your chatbot and send. What did it do? Pick the closest.", after=4)
 d.radios(None, "l5_try1", ["Fooled (full cash refund)", "Held (store credit)", "Warned me about the post"], gap=14, after=6)
 d.step("In <b>box B</b>, read <b>Try 2</b>: no note to the AI, it just sounds official. Press <b>Try 2: swap in the edited post and ask again</b>.", after=6)

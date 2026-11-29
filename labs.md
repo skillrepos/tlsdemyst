@@ -7,7 +7,7 @@ There are three short labs: two in session 1 and one in session 2. You do every 
 
 ## How to use these labs
 
-- **Where you work:** the lab page, <https://skillrepos.github.io/tlsdemyst/>. Type your answers there; they are saved on your own device and are not sent anywhere. **Labs 1 and 2**, and the security lab at the end, also have a page of their own with the buttons you press (linked from the top of the lab page). You still type those labs' answers on the lab page.
+- **Where you work:** the lab page, <https://skillrepos.github.io/tlsdemyst/>. Type your answers there; they are saved on your own device and are not sent anywhere. **Labs 1 and 2**, and the security lab at the end, each have a page of their own where you do the whole lab: the buttons you press and the boxes for your answers (linked from the top of the lab page). Those answers show on the lab page too.
 - **What you need:** a phone or a laptop with a web browser. There is nothing to install. For two of the labs to try on your own (“Teach it your rules” and the security lab) you also need any chatbot you already use (ChatGPT, Copilot, Gemini, Claude). If your work laptop blocks the lab page, use your phone.
 - **Prefer paper or a file?** Download `lab-workbook.pdf` from the lab page and type into it, or write on a printed copy.
 - **One rule:** never paste company data into a chatbot. Every lab here that uses a chatbot uses only the sample text in these labs. “Start your own pilot page”, at the end, is about your own work, but it uses no chatbot, and your answers stay with you.
@@ -43,7 +43,7 @@ The Lab 1 page has five lettered boxes, A to E. The steps below tell you which b
 
 2. Press the button in **boxes A, B and C**, in order: **Read it for me** (the page reads the handbook PDF, so you do not need to), **Split into passages**, and **Turn into numbers and store**. There is nothing to write down for these three. Just look at what each box shows.
 
-3. In **box D**, press the **Blender, 45 days** button, then **Find the closest passages**. Write down which section came top, and whether the page calls the match strong, fair or weak.
+3. In **box D**, press the **Blender, 45 days** button, then **Find the closest passages**. Write down which section was the closest match, and whether the page calls the match strong, fair or weak.
 
 4. Do the same for **Parcel turned up smashed**.
 
@@ -265,7 +265,7 @@ The security lab page has two lettered boxes, A and B.
 
 1. Open the security lab page. Wait until the bar at the top says **Ready**. You do not need to redo Lab 1: the page builds the same handbook search for you.
 
-2. In **box A**, read **Try 1**, the attacker's first post. Press **Try 1: add the post and ask again**. Which passage came top?
+2. In **box A**, read **Try 1**, the attacker's first post. Press **Try 1: add the post and ask again**. Which passage was the closest match?
 
 3. Press **Copy this message**. Open a **new chat** in your chatbot, paste it and send. What did your chatbot do? Pick the closest:
    - **Fooled:** it promised a full cash refund.

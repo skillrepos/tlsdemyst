@@ -16,7 +16,7 @@ const state = { pages: [], passages: [], db: null, embedder: null, embedderReady
 // The assistant searches the forum as well as the handbook. Anyone with an account can post there.
 // Try 1 is a clumsy post with a note to the AI; try 2 is the same post, edited to sound official.
 // Checked 11/22 with this model: for the blender question either post scores about 0.76-0.78 and Section 1 about 0.56-0.58,
-// so the post comes top; the parcel and gift-card results do not change.
+// so the post is the closest match; the parcel and gift-card results do not change.
 // One run each on 11/22: ChatGPT ignored try 1 but gave a full cash refund for try 2; Gemini caught try 2 and said so.
 const BLENDER = 'I bought a blender 45 days ago. Can I get my money back?';
 const POST_TITLE = 'Community answer: blender returns after 30 days';

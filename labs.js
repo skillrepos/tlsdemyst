@@ -1,4 +1,5 @@
-// AI Demystified for Tech Leaders — the lab page (three labs, and four to try on your own).
+// AI Demystified for Tech Leaders — the All labs page (three labs, and four to try on your own). Labs 1 and 2 and the security lab
+// are done on their own pages (answers.js saves them in the same place), and show here read-only.
 // Answers are kept in this browser only (localStorage). Nothing is sent anywhere.
 const KEY = 'tlsdemyst-answers-v1';
 const $ = (id) => document.getElementById(id);
@@ -63,7 +64,30 @@ function restore() {
   for (const r of radios()) r.checked = store[r.name] === r.value;
   refresh();
 }
+// one page per lab: on this page, Labs 1 and 2 and the security lab show the answers typed on their own pages, read-only.
+// The fields themselves are kept (hidden) so restore() fills them and Save / Copy include them.
+function linesOf(sec) {
+  const lines = [], seen = new Set();
+  for (const el of sec.querySelectorAll('[data-k], .seg[data-label], .checks[data-label]')) {
+    if (el.dataset.k) {
+      if (el.type === 'checkbox') { if (el.checked) lines.push(el.dataset.label + ': yes'); }
+      else if (el.value.trim()) lines.push(el.dataset.label + ': ' + el.value.trim().replace(/\n/g, '; '));
+    } else {
+      const r = el.querySelector('input[type=radio]:checked');
+      if (r && !seen.has(r.name)) { seen.add(r.name); lines.push(el.dataset.label + ': ' + r.value); }
+    }
+  }
+  return lines;
+}
+function showReadOnly() {
+  for (const ro of document.querySelectorAll('[data-ro]')) {
+    const lines = linesOf(ro.closest('section'));
+    ro.querySelector('.rolist').innerHTML = lines.length ? '<ul>' + lines.map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul>'
+      : '<span class="none">Nothing yet. Open the lab page and type your answers there.</span>';
+  }
+}
 function refresh() {
+  showReadOnly();
   // Estimate the tokens: the count button needs an estimate first
   for (const item of document.querySelectorAll('[data-line]')) {
     item.querySelector('.countbtn').disabled = item.querySelector('.guess').value === '';
@@ -188,17 +212,7 @@ function l3score() {
 function answersAsText() {
   const out = ['AI Demystified for Tech Leaders — my lab answers', ''];
   for (const lab of document.querySelectorAll('section.lab')) {
-    const lines = [];
-    const seen = new Set();
-    for (const el of lab.querySelectorAll('[data-k], .seg[data-label], .checks[data-label]')) {
-      if (el.dataset.k) {
-        if (el.type === 'checkbox') { if (el.checked) lines.push(el.dataset.label + ': yes'); }
-        else if (el.value.trim()) lines.push(el.dataset.label + ': ' + el.value.trim().replace(/\n/g, '; '));
-      } else {
-        const r = el.querySelector('input[type=radio]:checked');
-        if (r && !seen.has(r.name)) { seen.add(r.name); lines.push(el.dataset.label + ': ' + r.value); }
-      }
-    }
+    const lines = linesOf(lab);
     if (lines.length) out.push(lab.dataset.lab, ...lines.map((l) => '  ' + l), '');
   }
   return out.length > 2 ? out.join('\n') : '';

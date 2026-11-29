@@ -68,17 +68,42 @@
   .endlab { background:#fff; border:2px solid var(--blue); border-radius:12px; padding:12px 14px; margin:18px 0; text-align:center; font-size:16px; }
   .endlab a { color:var(--home); font-weight:600; }
   .err { background:#F9E3E3; color:var(--red); padding:10px; border-radius:8px; margin-top:8px; font-size:15px; }
+
+  /* one page per lab (11/29): the yellow answer boxes, and the controls they use */
+  .ans { background:#FFF8E6; border:1.5px solid #E8C770; border-radius:10px; padding:10px 12px 4px; margin-top:12px; }
+  .ans .lbl { font-weight:800; color:#8a5a00; font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin:0 0 4px; }
+  .ans p { margin:4px 0 8px; }
+  .ans label.f { display:block; font-weight:600; font-size:15.5px; margin:8px 0 4px; }
+  .ans input[type=text], .ans input[type=number], .ans select { font:inherit; font-size:16px; width:100%; padding:10px 11px; border:1.5px solid #9aa5b4; border-radius:10px; background:#fff; margin:0 0 8px; color:var(--ink); }
+  .ans input.short { width:110px; }
+  .ans .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; } .ans .row > div { flex:1 1 150px; }
+  .ans .item { border-top:1px solid #EAD9A8; padding:8px 0 2px; } .ans .item:first-of-type { border-top:0; }
+  .ans .item .t { font-weight:600; }
+  .ans .hint, .hint { color:var(--grey); font-size:15px; }
+  .ans .seg { display:inline-flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+  .ans .seg label { cursor:pointer; } .ans .seg input { position:absolute; opacity:0; pointer-events:none; }
+  .ans .seg span { display:inline-block; border:1.5px solid #9aa5b4; border-radius:8px; padding:7px 13px; font-weight:600; font-size:15px; background:#fff; min-width:44px; text-align:center; }
+  .ans .seg input:checked + span { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .ans .seg input:focus-visible + span { outline:2px solid var(--orange); outline-offset:1px; }
+  .ans .checks label { display:flex; gap:9px; align-items:flex-start; margin:7px 0; font-size:16px; cursor:pointer; }
+  .ans .checks input { width:20px; height:20px; margin-top:3px; flex:none; accent-color:var(--blue); }
+  .ans input:focus, .ans select:focus { outline:2px solid var(--orange); outline-offset:1px; border-color:var(--orange); }
+  .why { margin:10px 2px; font-size:15.5px; }
+  details.take { margin:10px 0 4px; text-align:left; } details.take summary { cursor:pointer; color:var(--purple); font-weight:700; font-size:16px; }
+  details.take div { background:#EFE6F6; color:#3d1a5c; border-radius:8px; padding:10px 12px; margin-top:8px; }
+  .keep { margin-top:10px; } .keep .saved { display:block; color:var(--green); font-size:14.5px; margin-top:4px; }
 </style>
 </head>
-<body data-page="rag">
+<body data-page="rag" data-lab="Lab 1: Real RAG, in your browser">
 <header>
-  <div class="where">Lab 1 page · run the lab here</div>
+  <div class="where">Lab 1</div>
   <h1>Real RAG, in your browser</h1>
   <p>AI Demystified for Tech Leaders · Kettlewick is a made-up shop</p>
 </header>
 <nav><a class="all" href="./">All labs</a><a class="here" href="rag.html">Lab 1: RAG</a><a href="mcp.html">Lab 2: Manage the agent</a><a class="all" href="./#lab3">Lab 3: Score the proposal</a><a href="injection.html">On your own: Security risk</a></nav>
 <main>
-  <div class="youare"><b>This is the Lab 1 page: you press the buttons here.</b> The steps to follow and the boxes for your answers are under Lab 1 on the navy <b>All labs</b> page, in your other tab. <a href="./#lab1" target="_blank" rel="noopener">Not open? Open the Lab 1 steps.</a></div>
+  <div class="youare"><b>Everything for Lab 1 is on this page.</b> Work down the lettered boxes in order. Type your answers in the yellow <b>Your answers</b> boxes: they are saved on this device as you type, and they also show on the <a href="./#lab1">All labs</a> page, where you can save or copy all your answers at the end.</div>
+  <p class="why"><b>Why:</b> RAG is how an AI system answers from your own documents. Here you run every step of it yourself on a 4-page customer care handbook, and see where it can go wrong.</p>
   <div class="ready" id="ready">
     <span id="readyText">Getting the lab ready… a one-time download of about 40&nbsp;MB. You can read on while it loads.</span>
     <div class="bar"><i id="readyBar"></i></div>
@@ -86,6 +111,7 @@
 
   <section class="step" id="s1">
     <h2><span class="num">A</span>The page reads the PDF</h2>
+    <p class="what"><b>Boxes A, B and C:</b> press each button in order. There is nothing to type for these three: just look at what each box shows.</p>
     <p class="what">The document is a 4-page customer care handbook. A PDF is made for printing, so the first job is to pull the plain text out of it. The page does that for you — you do not need to read the handbook yourself.</p>
     <button id="b1">Read it for me</button> <a href="kettlewick-handbook.pdf" target="_blank" rel="noopener" style="margin-left:10px;font-size:15px">See the PDF</a>
     <div class="out" id="o1"></div>
@@ -116,18 +142,39 @@
     </div>
     <button id="b4" disabled>Find the closest passages</button>
     <div class="out" id="o4"></div>
+    <div class="ans"><div class="lbl">Your answers</div>
+      <p>Do this for all three questions: press a question button above, then <b>Find the closest passages</b>. For each, type which section was the closest match and how strong the page says the match is.</p>
+      <div class="item"><div class="t">Blender, 45 days</div>
+        <div class="row"><div><label class="f" for="l2q1">Top passage (section)</label><input type="text" id="l2q1" data-k="l2.q1.sec" data-label="Blender, top passage"></div>
+        <div><label class="f" for="l2q1m">Match</label><select id="l2q1m" data-k="l2.q1.match" data-label="Blender, match"><option value="">Choose…</option><option>Strong</option><option>Fair</option><option>Weak</option></select></div></div></div>
+      <div class="item"><div class="t">Parcel turned up smashed</div>
+        <div class="row"><div><label class="f" for="l2q2">Top passage (section)</label><input type="text" id="l2q2" data-k="l2.q2.sec" data-label="Smashed parcel, top passage"></div>
+        <div><label class="f" for="l2q2m">Match</label><select id="l2q2m" data-k="l2.q2.match" data-label="Smashed parcel, match"><option value="">Choose…</option><option>Strong</option><option>Fair</option><option>Weak</option></select></div></div></div>
+      <div class="item"><div class="t">Gift cards</div>
+        <div class="row"><div><label class="f" for="l2q3">Top passage (section)</label><input type="text" id="l2q3" data-k="l2.q3.sec" data-label="Gift cards, top passage"></div>
+        <div><label class="f" for="l2q3m">Match</label><select id="l2q3m" data-k="l2.q3.match" data-label="Gift cards, match"><option value="">Choose…</option><option>Strong</option><option>Fair</option><option>Weak</option></select></div></div></div>
+    </div>
   </section>
 
   <section class="step locked" id="s5">
     <h2><span class="num">E</span>The page builds the message for a model</h2>
     <p class="what">This is the last step of RAG: the passages and your question are put into one message for a model to answer from. Copy it into any chatbot, or open the expected answer below.</p>
     <div class="out" id="o5"></div>
+    <div class="ans"><div class="lbl">Your answers</div>
+      <p>Press the <b>Blender, 45 days</b> question in box D again. Then open <b>the expected answer</b> in this box.</p>
+      <label class="f" for="l2a">What does the blender customer get?</label>
+      <input type="text" id="l2a" data-k="l2.answer" data-label="What the blender customer gets">
+    </div>
   </section>
 
-  <div class="endlab" id="end2"><b>That is the end of Lab 1.</b> Go back to the navy <a href="./#lab1" target="_blank" rel="noopener">All labs</a> tab and type your answers.</div>
+  <div class="endlab" id="endlab"><b>That is the end of Lab 1.</b> Your answers are saved on this device.
+    <details class="take"><summary>Takeaway (open after the debrief)</summary><div>RAG is a search, then a hand-over. The search matches on meaning, not on matching words: the handbook never says “parcel” or “smashed”. But it always returns something, even when the handbook has no answer (gift cards). The model only sees what the search found.</div></details>
+    <div class="keep"><button class="ghost" data-act="copylab">Copy my answers from this lab</button> <a href="./#lab1">All labs page: save or copy all your answers</a><span class="saved" id="ansStatus"></span></div>
+  </div>
 
   <footer>Everything on this page runs on your own device. Nothing you type is sent anywhere.<br>© 2026 Brent C. Laster &amp; Tech Skills Transformations LLC</footer>
 </main>
 <script type="module" src="app.js"></script>
+<script type="module" src="answers.js"></script>
 </body>
 </html>
