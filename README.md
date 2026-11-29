@@ -2,7 +2,7 @@
 
 This repository holds the labs of *AI Demystified for Tech Leaders* (Tech Leader Summit, December 2026): three labs done in the two sessions, and four more to try on your own.
 
-**Open the lab page — https://skillrepos.github.io/tlsdemyst/** — and follow along there. You can type your answers into the page (they stay on your own device), or download the fill-in PDF from it. The takeaway handout is at https://skillrepos.github.io/tlsdemyst/handout.pdf. The same labs are written out in [labs.md](labs.md).
+**Open the lab page — https://skillrepos.github.io/tlsdemyst/** — and follow along there. You can type your answers into the page (they stay on your own device), or download the fill-in PDF from it. The takeaway handout is at https://skillrepos.github.io/tlsdemyst/handout.pdf. The same labs are written out in [labs.md](labs.md). The short animations from the session are at https://skillrepos.github.io/tlsdemyst/animations.html, to watch again.
 
 Two of the labs have a page of their own where you run something, and an optional deeper version in a GitHub Codespace. (“Teach it your rules”, one of the labs to try on your own, uses any chatbot you already use; its two messages have Copy buttons on the lab page.)
 

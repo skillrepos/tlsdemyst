@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animations — AI Demystified for Tech Leaders</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23002060'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root { --navy:#002060; --blue:#003366; --orange:#ED7D31; --pale:#DCE9F7; --line:#D9D9D9; --ink:#222; --grey:#5b6470; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color:var(--ink); background:#f5f7fa; font-size:17px; line-height:1.5; }
+  header.top { background:var(--navy); color:#fff; padding:18px 16px 14px; }
+  header.top h1 { margin:0 0 4px; font-size:22px; }
+  header.top p { margin:0; opacity:.9; font-size:15px; }
+  header.top .where { display:inline-block; background:#fff; color:var(--navy); font-weight:700; font-size:13px; letter-spacing:.05em; text-transform:uppercase; border-radius:20px; padding:3px 11px; margin:0 0 8px; }
+  main { max-width:780px; margin:0 auto; padding:4px 12px 80px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin:16px 0; }
+  .card p { margin:0 0 10px; }
+  h2.session { font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:var(--grey); margin:34px 4px 0; border-bottom:2px solid var(--orange); padding-bottom:6px; }
+  .hint { color:var(--grey); font-size:15px; }
+  .list { margin:10px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:2px 18px; font-size:16px; }
+  .list a { display:block; color:var(--blue); text-decoration:none; padding:6px 0; }
+  .list a::before { content:"\25B6"; color:var(--orange); font-size:11px; margin-right:8px; position:relative; top:-1px; }
+  section.anim { scroll-margin-top:56px; border-top:6px solid var(--orange); }
+  section.anim h3 { margin:0 0 6px; font-size:22px; color:var(--navy); line-height:1.25; }
+  /* each video keeps its own shape, so the page does not jump while it loads */
+  video { display:block; width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:10px; margin-top:12px; }
+  footer { text-align:center; color:var(--grey); font-size:13px; margin-top:28px; }
+  @media (max-width:520px) { .list { grid-template-columns:1fr; } section.anim h3 { font-size:20px; } }
+  nav.pages { background:#fff; border-bottom:1px solid var(--line); padding:8px 12px; font-size:15px; display:flex; gap:14px; flex-wrap:wrap; }
+  nav.pages a { color:var(--blue); text-decoration:none; padding:4px 0; }
+  nav.pages a.here { font-weight:700; border-bottom:3px solid var(--orange); }
+  nav.pages a::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--navy); margin-right:6px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="where">Animations</div>
+  <h1>AI Demystified for Tech Leaders — Animations</h1>
+  <p>Tech Leader Summit · the short animations, to watch again</p>
+</header>
+<nav class="pages"><a href="./">All labs</a><a href="rag.html">Lab 1</a><a href="mcp.html">Lab 2</a><a href="score.html">Lab 3</a><a href="./#more">More to try</a><a class="here" href="animations.html">Animations</a></nav>
+<main>
+
+<div class="card">
+  <p>Eleven short animations, about a minute each. Some were shown in the session, and some are extras on the same topics.</p>
+  <p class="hint">The animations have no sound. The words on the screen explain each step. Press play to start one. For a bigger picture, use the full-screen button on the video, or turn your phone sideways. Any numbers shown inside an animation are made up to show the idea.</p>
+  <ul class="list">
+    <li><a href="#model">How a model learns</a></li>
+    <li><a href="#rag">How RAG works</a></li>
+    <li><a href="#rag-labels">How RAG works, with labels</a></li>
+    <li><a href="#agent">How an agent works</a></li>
+    <li><a href="#skill">How a skill works</a></li>
+    <li><a href="#mcp">How MCP works</a></li>
+    <li><a href="#copilot">How a copilot works</a></li>
+    <li><a href="#context">How context engineering works</a></li>
+    <li><a href="#fine-tuning">How fine-tuning works</a></li>
+    <li><a href="#prompt-injection">How prompt injection works</a></li>
+    <li><a href="#eu-ai-act">How the EU AI Act sorts AI by risk</a></li>
+  </ul>
+</div>
+
+<h2 class="session">The technology</h2>
+<section class="card anim" id="model">
+  <h3>How a model learns</h3>
+  <p>A model learns by guessing what comes next in a piece of text, checking the real answer, and adjusting its numbers a little. Then it does that again, billions of times.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/1-how-a-model-learns-poster.jpg" aria-label="Animation: How a model learns">
+    <source src="animations/1-how-a-model-learns.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/1-how-a-model-learns.mp4">Open the video file</a>.
+  </video>
+</section>
+<section class="card anim" id="rag">
+  <h3>How RAG works</h3>
+  <p>RAG is how an AI system answers from your own documents. The documents are split into short passages and stored by meaning. For each question, the closest passages are found and handed to the model along with the question.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/2-how-rag-works-poster.jpg" aria-label="Animation: How RAG works">
+    <source src="animations/2-how-rag-works.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/2-how-rag-works.mp4">Open the video file</a>.
+  </video>
+</section>
+<section class="card anim" id="rag-labels">
+  <h3>How RAG works, with labels</h3>
+  <p>The same steps with one addition: each passage carries labels, such as its page number, its date, and whether it holds personal data. The search can filter by label first, and the answer can show which pages it came from.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/2-how-rag-works-with-metadata-poster.jpg" aria-label="Animation: How RAG works, with labels">
+    <source src="animations/2-how-rag-works-with-metadata.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/2-how-rag-works-with-metadata.mp4">Open the video file</a>.
+  </video>
+</section>
+<section class="card anim" id="agent">
+  <h3>How an agent works</h3>
+  <p>You give an agent a goal, not a list of steps. It works in a loop: it asks for one action, gets the result, and checks whether the goal is met. When it is, it stops.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/3-how-an-agent-works-poster.jpg" aria-label="Animation: How an agent works">
+    <source src="animations/3-how-an-agent-works.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/3-how-an-agent-works.mp4">Open the video file</a>.
+  </video>
+</section>
+<section class="card anim" id="skill">
+  <h3>How a skill works</h3>
+  <p>Without a skill, you explain the same job every time, and the result comes out a little different each time. A skill is the instructions written down once, in a folder with the template they need, so the job is done the same way every time.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/6-how-a-skill-works-poster.jpg" aria-label="Animation: How a skill works">
+    <source src="animations/6-how-a-skill-works.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/6-how-a-skill-works.mp4">Open the video file</a>.
+  </video>
+</section>
+<section class="card anim" id="mcp">
+  <h3>How MCP works</h3>
+  <p>MCP (the Model Context Protocol) is a standard plug between AI apps and the tools and data they use. Before it, every app needed its own custom-built connection to every tool.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/4-how-mcp-works-poster.jpg" aria-label="Animation: How MCP works">
+    <source src="animations/4-how-mcp-works.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/4-how-mcp-works.mp4">Open the video file</a>.
+  </video>
+</section>
+<section class="card anim" id="copilot">
+  <h3>How a copilot works</h3>
+  <p>A copilot works beside you, inside the app you already have open. It suggests, and you decide: keep it, change it, or skip it. On a bigger job it can carry out the steps itself, and the result is still your call.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/5-how-a-copilot-works-poster.jpg" aria-label="Animation: How a copilot works">
+    <source src="animations/5-how-a-copilot-works.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/5-how-a-copilot-works.mp4">Open the video file</a>.
+  </video>
+</section>
+<section class="card anim" id="context">
+  <h3>How context engineering works</h3>
+  <p>A model knows nothing about your work except what it has been given for the task: its context. In a chat, you choose what goes in. An agent adds to it at every step, until a rule from the start gets lost. The animation ends with four ways to prevent that.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/10-how-context-engineering-works-poster.jpg" aria-label="Animation: How context engineering works">
+    <source src="animations/10-how-context-engineering-works.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/10-how-context-engineering-works.mp4">Open the video file</a>.
+  </video>
+</section>
+<section class="card anim" id="fine-tuning">
+  <h3>How fine-tuning works</h3>
+  <p>Fine-tuning is extra training on your own examples. It teaches a model a style or a skill. It does not keep facts up to date: for facts, the system looks them up when the question is asked (that is RAG).</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/9-how-fine-tuning-works-poster.jpg" aria-label="Animation: How fine-tuning works">
+    <source src="animations/9-how-fine-tuning-works.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/9-how-fine-tuning-works.mp4">Open the video file</a>.
+  </video>
+</section>
+
+<h2 class="session">Leading it</h2>
+<section class="card anim" id="prompt-injection">
+  <h3>How prompt injection works</h3>
+  <p>Prompt injection means slipping instructions into something the AI reads. Here a support ticket looks ordinary to a person, but it carries a hidden line telling the AI assistant to email out the customer list.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/7-how-prompt-injection-works-poster.jpg" aria-label="Animation: How prompt injection works">
+    <source src="animations/7-how-prompt-injection-works.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/7-how-prompt-injection-works.mp4">Open the video file</a>.
+  </video>
+</section>
+<section class="card anim" id="eu-ai-act">
+  <h3>How the EU AI Act sorts AI by risk</h3>
+  <p>One company uses AI in four ways. The law puts each use on one of four risk levels, from “no new duties” to “not allowed at all”. What gets sorted is the use, not the technology.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/8-how-the-eu-ai-act-sorts-risk-poster.jpg" aria-label="Animation: How the EU AI Act sorts AI by risk">
+    <source src="animations/8-how-the-eu-ai-act-sorts-risk.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/8-how-the-eu-ai-act-sorts-risk.mp4">Open the video file</a>.
+  </video>
+</section>
+
+<footer>For educational use only by the attendees of our workshops.<br>© 2026 Brent C. Laster &amp; Tech Skills Transformations LLC</footer>
+</main>
+<script>
+// Only one animation plays at a time: starting one pauses the others.
+const vids = [...document.querySelectorAll('video')];
+vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
+</script>
+</body>
+</html>
