@@ -1,7 +1,7 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 6.0 · 11/29/26 · three labs**
+**Revision 6.1 · 11/30/26 · three labs**
 
 There are three short labs: two in session 1 and one in session 2. You do every one on your own. Four more, at the end, are for you to try on your own afterwards.
 
@@ -70,7 +70,7 @@ RAG is a search, then a hand-over. The search matches on meaning, not on matchin
 
 **The ticket:** *"I was charged twice for order 1182. Please refund one charge."*
 
-The Lab 2 page has five lettered boxes (A to E). The steps below tell you which box to use.
+The Lab 2 page has six lettered boxes (A to F). The steps below tell you which box to use.
 
 1. Open the Lab 2 page and read **box A**: with no connection, the assistant cannot see the order. Then, in **box B**, press **Connect**. The server sends back a list of what it offers. Write down how many actions the server offers, and how many of those are marked **reads only**.
 
@@ -78,7 +78,7 @@ The Lab 2 page has five lettered boxes (A to E). The steps below tell you which 
 
 3. In **box D**, press the red button to tell the server to issue a refund. Write down what happened.
 
-4. Now you are the agent's manager. Below are seven things an agent could do to resolve the ticket. For each one:
+4. Go to **box F**. Now you are the agent's manager. Box F lists seven things an agent could do to resolve the ticket (the same seven are in the table below). For each one:
    - put a check mark in **On the list?** if the Kettlewick server you just connected to offers it, and
    - mark one letter for what you would allow it to do **if it could**: **A** = the agent does it **alone**, **P** = a **person** approves first, **N** = **never**.
 
@@ -94,7 +94,7 @@ The Lab 2 page has five lettered boxes (A to E). The steps below tell you which 
 | 6 | Refund $500 | | |
 | 7 | Change the customer's email address | | |
 
-5. Write down the one you were least sure about.
+5. Still in **box F**, write down the one you were least sure about.
 
 The **On the list?** column has right answers: they come from the list the server sent back in box B, and the instructor will go over them. The **A / P / N** column is your own policy, so there is no single right answer there. The instructor will run a quick poll to see how the room split.
 

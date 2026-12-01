@@ -211,7 +211,7 @@ d.lab(2, "Manage the agent", "On your own · uses the Lab 2 page on a phone or l
       "An AI agent can take actions, not only write text. What you connect it to decides what it <i>can</i> reach (MCP is a standard way to connect it). Your policy decides what it <i>may</i> do on its own. Here you see the first, then decide the second.")
 top = d.y; qs = 78; tw = W - qs - 16
 d.para(f"<b>Open the Lab 2 page:</b> {SITE}/mcp.html — or scan the code, or tap <b>Lab 2</b> on the lab page.", BODY, w=tw, after=5)
-d.para("The Lab 2 page has <b>five lettered boxes (A to E)</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
+d.para("The Lab 2 page has <b>six lettered boxes (A to F)</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
 d.qr(SITE + "/mcp.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(4)
 d.boxed("<b>The ticket:</b> <i>“I was charged twice for order 1182. Please refund one charge.”</i>", BODY, SAMPLE, bar=NAVY, after=6)
 d.step("Read <b>box A</b>: with no connection, the assistant cannot see the order. Then, in <b>box B</b>, press <b>Connect</b>. The server sends back a list of what it offers.", after=4)
@@ -219,7 +219,7 @@ d.inline([("How many actions does it offer?", "l4_offers", 46), ("How many say �
 d.step("In <b>box C</b>, press all three buttons. This is what the assistant would do on its own: look things up.", after=4)
 d.step("In <b>box D</b>, press the red button to tell the server to issue a refund.", after=4)
 d.field("What happened?", "l4_refund", h=22, after=5)
-d.step("<b>Now you are the agent’s manager.</b> For each action, put a check mark under <b>On the list?</b> if the server you just connected to offers it. Then choose what you would allow it to do <b>if it could</b>.", after=3)
+d.step("<b>Box F: now you are the agent’s manager.</b> For each action, put a check mark under <b>On the list?</b> if the server you just connected to offers it. Then choose what you would allow it to do <b>if it could</b>.", after=3)
 d.para("<b>Alone</b> = the agent does it by itself &nbsp;·&nbsp; <b>Person</b> = a person approves first &nbsp;·&nbsp; <b>Never</b> = not allowed", st(fontSize=10.5, leading=14), x=IND, after=6)
 acts = ["Look up the order", "List the charges on the order", "Draft a reply", "Send the reply", "Refund $20", "Refund $500", "Change the customer’s email address"]
 d.table([210, 70, W - IND - 280], ["What the agent could do", "On the list?", "Your answer"],

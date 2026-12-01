@@ -4,7 +4,7 @@ This repository holds the labs of *AI Demystified for Tech Leaders* (Tech Leader
 
 **Open the lab page — https://skillrepos.github.io/tlsdemyst/** — and follow along there. You can type your answers into the page (they stay on your own device), or download the fill-in PDF from it. The takeaway handout is at https://skillrepos.github.io/tlsdemyst/handout.pdf. The same labs are written out in [labs.md](labs.md). The short animations from the session are at https://skillrepos.github.io/tlsdemyst/animations.html, to watch again.
 
-Two of the labs have a page of their own where you run something, and an optional deeper version in a GitHub Codespace. (“Teach it your rules”, one of the labs to try on your own, uses any chatbot you already use; its two messages have Copy buttons on the lab page.)
+The lab page is a short menu, and every lab has a page of its own. Two of them, Lab 1 and Lab 2, also have an optional deeper version in a GitHub Codespace. (“Teach it your rules”, one of the labs to try on your own, uses any chatbot you already use; its two messages have Copy buttons on its page.)
 
 - **Lab 1: Real RAG.** You take a 4-page PDF, pull the text out, split it into passages, store the passages in a vector database, and search it with a question — the same steps every RAG system runs.
 - **Lab 2: Manage the agent.** You connect an assistant to a system through MCP (the Model Context Protocol), see the list of things the system offers, use them, and find out what happens when you ask for something that is not on the list. Then, as the agent's manager, you decide which actions it may take on its own.
@@ -25,13 +25,13 @@ There are two ways to do each lab. Both ways use the same made-up data and get t
 
 ## Way 1: in your browser (everyone)
 
-- **Lab 1:** open **https://skillrepos.github.io/tlsdemyst/rag.html** (or tap **Lab 1: RAG** at the top of the lab page) and work through the five boxes on the page.
-- **Lab 2:** open **https://skillrepos.github.io/tlsdemyst/mcp.html** (or tap **Lab 2: Manage the agent** at the top) and work through its five boxes.
-- **Security lab (on your own):** open **https://skillrepos.github.io/tlsdemyst/injection.html** (or tap **On your own: Security risk** at the top) and work through its two boxes. It builds the same handbook search as Lab 1 by itself, so Lab 1 does not need to be open.
+- **Lab 1:** open **https://skillrepos.github.io/tlsdemyst/rag.html** (or tap **Lab 1** in the bar at the top of any page) and work through the five boxes on the page.
+- **Lab 2:** open **https://skillrepos.github.io/tlsdemyst/mcp.html** (or tap **Lab 2** in the bar at the top) and work through its six boxes.
+- **Security lab (on your own):** open **https://skillrepos.github.io/tlsdemyst/injection.html** (or tap **More to try** in the bar at the top, then **See the top AI security risk**) and work through its two boxes. It builds the same handbook search as Lab 1 by itself, so Lab 1 does not need to be open.
 
-The Lab 1 and Lab 2 pages and the security lab page are **teal**; the main lab page is **navy**, so you can tell them apart.
+The Lab 1 and Lab 2 pages and the security lab page are **teal**; the menu and the other lab pages are **navy**.
 
-The first visit to the Lab 1 page downloads about 25–40 MB (the small model that turns text into numbers, and the code that runs it). After that it is saved on your device. Nothing you type leaves your device.
+The first visit to the Lab 1 page downloads about 40 MB (the small model that turns text into numbers, and the code that runs it). After that it is saved on your device. Nothing you type leaves your device.
 
 ---
 
@@ -175,12 +175,14 @@ Watch the steps: the model chooses what to ask the server for, reads what comes 
 
 | File or folder | What it is |
 |---|---|
-| `index.html` | The lab page: the three labs, then the four to try on your own, with boxes to type answers into. Answers are saved in your own browser and are not sent anywhere. |
+| `index.html` | The lab page: a short menu with a tile for each lab, and the buttons to save or copy all your answers. Answers are saved in your own browser and are not sent anywhere. |
 | `labs.md` | The same labs written out in full |
 | `lab-workbook.pdf` | The same labs as a PDF to type into or print |
 | `handout.pdf` | The takeaway handout |
 | `glossary.html` | The handout's glossary as a web page (linked from the bar at the top of every page) |
-| `rag.html`, `mcp.html`, `injection.html` | The browser pages for Labs 1 and 2 and the security lab |
+| `rag.html`, `mcp.html`, `score.html` | The pages for Labs 1, 2 and 3 |
+| `rules.html`, `injection.html`, `tokens.html`, `pilot.html` | The pages for the four labs to try on your own |
+| `animations.html`, `animations/` | The short animations from the session, to watch again |
 | `kettlewick-handbook.pdf` | The sample document used in Lab 1 and the security lab |
 | `codespace/` | The Codespace versions of Labs 1 and 2 |
 
