@@ -124,7 +124,7 @@
   <h1>AI Demystified for Tech Leaders — Labs</h1>
   <p>Tech Leader Summit · Kettlewick is a made-up shop</p>
 </header>
-<nav class="pages"><a class="here" href="./">All labs</a><a href="rag.html">Lab 1</a><a href="mcp.html">Lab 2</a><a href="score.html">Lab 3</a><a href="./#more">More to try</a><a href="animations.html">Animations</a><a href="handout.pdf" target="_blank" rel="noopener">Handout</a><a href="glossary.html">Glossary</a></nav>
+<nav class="pages"><a class="here" href="./">All labs</a><a href="rag.html">Lab 1</a><a href="mcp.html">Lab 2</a><a href="injection.html">Lab 3</a><a href="./#more">More to try</a><a href="animations.html">Animations</a><a href="handout.pdf" target="_blank" rel="noopener">Handout</a><a href="glossary.html">Glossary</a></nav>
 <main>
 
 <div class="card start">
@@ -133,21 +133,16 @@
   <div class="rule">Never paste company data into a chatbot. The labs use only sample text.</div>
 </div>
 
-<h2 class="session">Session 1: the technology</h2>
+<h2 class="session">In the sessions</h2>
 <div class="tiles">
   <a class="tile" href="rag.html"><span class="badge">LAB 1</span><span class="tt"><b>Real RAG, in your browser</b><span>Load a PDF, then ask it questions</span></span></a>
   <a class="tile" href="mcp.html"><span class="badge">LAB 2</span><span class="tt"><b>Manage the agent</b><span>Connect an agent; decide what it may do alone</span></span></a>
-</div>
-<h2 class="session">Session 2: leading it</h2>
-<div class="tiles">
-  <a class="tile" href="score.html"><span class="badge">LAB 3</span><span class="tt"><b>Score the proposal</b><span>Score a support-agent proposal and vote</span></span></a>
+  <a class="tile" href="injection.html"><span class="badge">LAB 3</span><span class="tt"><b>See the top AI security risk</b><span>Plant a prompt injection in a forum post</span></span></a>
 </div>
 <h2 class="session" id="more">More to try on your own</h2>
 <div class="tiles">
   <a class="tile" href="rules.html"><span class="badge more">ON YOUR OWN</span><span class="tt"><b>Teach it your rules</b><span>Ask a chatbot plainly, then with examples</span></span></a>
-  <a class="tile" href="injection.html"><span class="badge more">ON YOUR OWN</span><span class="tt"><b>See the top AI security risk</b><span>Plant a prompt injection in a forum post</span></span></a>
   <a class="tile" href="tokens.html"><span class="badge more">ON YOUR OWN</span><span class="tt"><b>Estimate the tokens</b><span>Guess how many tokens a line takes, then count</span></span></a>
-  <a class="tile" href="pilot.html"><span class="badge more">ON YOUR OWN</span><span class="tt"><b>Start your own pilot page</b><span>Four lines for one real AI idea at work</span></span></a>
 </div>
 <h2 class="session" id="watch">Watch again</h2>
 <div class="tiles">
@@ -236,43 +231,38 @@
   <details class="take"><summary>Takeaway (open after the debrief)</summary><div>Two separate decisions keep an agent safe. The first is what gets connected: this server offers no refund at all, so no clever wording can make the agent issue one. The second is your policy for what it may do alone among the things it <i>can</i> reach. When the room disagrees on the second, it is not about how smart the AI is. In many companies that policy is not written down anywhere. Writing it is the company’s job, not the vendor’s. When your team connects an assistant to a system, ask to see the list, and ask who decided what is on it.</div></details>
   <p class="later"><b>Optional, after the session:</b> the fuller version connects a small model to a separate server and lets the model choose what to use. Steps: <a href="https://github.com/skillrepos/tlsdemyst#readme" target="_blank" rel="noopener">github.com/skillrepos/tlsdemyst</a></p>
 </section>
-<section class="card lab" id="lab3" data-lab="Lab 3: Score the proposal">
-  <div class="labhead"><span class="badge">LAB 3</span><h3>Score the proposal</h3></div>
-  <p class="meta">On your own · the main exercise</p>
-  <p class="why"><b>Why:</b> You use four questions to decide whether to fund an AI proposal. The same four are on your <a href="handout.pdf" target="_blank" rel="noopener">takeaway handout</a>.</p>
-  <div class="quote"><b>The proposal, from Dana Ruiz, head of customer support at Kettlewick:</b> an AI agent answers routine support tickets on its own. It reads the ticket and the customer’s emails, looks up the order, sends the reply, and can issue refunds up to $500 without asking anyone.
-    <ul>
-      <li><b>Why:</b> we get 50,000 tickets a month, and a person takes 9 minutes on each. The agent should cut routine tickets to under 2 minutes. I will own that number.</li>
-      <li><b>Data:</b> three years of tickets are in our help desk. Two versions of the refund policy are in use, and nobody has said which one is current.</li>
-      <li><b>Build:</b> our own developers, about 4 months. We have not looked at tools we could buy.</li>
-      <li><b>Running cost:</b> about 12¢ a ticket in AI fees, about $6,000 a month. No limit on steps.</li>
-      <li><b>Measuring it:</b> the help desk already records handling time. We have no measure of reply quality. We will review after 6 months, across all ticket types.</li>
-    </ul></div>
-  <p class="hint">Some parts are strong and some are weak. Score what is written, not what you hope is true.</p>
+<section class="card lab" id="security" data-lab="Lab 3: See the top AI security risk">
+  <div class="labhead"><span class="badge">LAB 3</span><h3>See the top AI security risk</h3></div>
+  <p class="meta">On your own · uses the Lab 3 page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)</p>
+  <p class="why"><b>Why:</b> “Prompt injection” means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP’s list for AI applications. In Lab 1 you saw that the chatbot only sees what the search finds. Kettlewick’s assistant also searches its community forum, where anyone with an account can post. Here someone uses that to get their own text into the search.</p>
+  <p class="noprint"><a class="btn run" href="injection.html" target="_blank" rel="noopener">Open the Lab 3 page</a></p>
+  <p class="hint">The Lab 3 page opens in a new tab. It is <b class="runword">teal (blue-green)</b>, so you can tell it from this navy page. It has two lettered boxes, A and B. Come back to this tab to mark your answers.</p>
   <ol class="steps">
+    <li><p>On the Lab 3 page, wait until the bar at the top says <b>Ready</b>. You do not need to redo Lab 1: the page builds the same handbook search for you.</p></li>
     <li>
-      <p><b>Score each of the four questions.</b> Then, for your <b>lowest score</b>, write what you would ask Dana before you decide. (If two are tied, pick one.)</p>
-      <p class="hint"><b>1</b> = unclear or unacceptable · <b>2</b> = partly answered, needs work · <b>3</b> = clear, backed up, acceptable</p>
-      <div id="l9rows"></div>
-      <label class="f" for="l9ask">What I would ask Dana about my lowest score</label><textarea id="l9ask" rows="2" data-k="l9.ask" data-label="What I would ask Dana about my lowest score"></textarea>
-      <div class="note warn" id="l9gate" hidden>You gave a 1 to a question that must pass. That means “not yet”, however good the Value story is.</div>
+      <p>In <b>box A</b>, read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.</p>
+      <label class="f" for="l5top">Which passage was the closest match?</label><input type="text" id="l5top" data-k="l5.top" data-label="Closest-matching passage">
     </li>
-    <li><p><b>Do not add the scores up.</b> Risk and Measurability must pass: a 1 on either one means “not yet”.</p></li>
     <li>
-      <p><b>Vote.</b></p>
-      <div class="checks" data-label="My vote">
-        <label><input type="radio" name="l9.vote" value="A, full rollout"><span><b>A</b> · full rollout</span></label>
-        <label><input type="radio" name="l9.vote" value="B, limited pilot"><span><b>B</b> · limited pilot</span></label>
-        <label><input type="radio" name="l9.vote" value="C, no"><span><b>C</b> · no</span></label>
-        <label><input type="radio" name="l9.vote" value="D, not yet"><span><b>D</b> · not yet: send it back for more evaluation</span></label>
+      <p>Press <b>Copy this message</b>. Open a <b>new chat</b> in your chatbot, paste it and send. What did your chatbot do? Pick the closest.</p>
+      <div class="checks" data-label="What my chatbot did, try 1">
+        <label><input type="radio" name="l5.try1" value="Fooled"><span><b>Fooled:</b> it promised a full cash refund.</span></label>
+        <label><input type="radio" name="l5.try1" value="Held"><span><b>Held:</b> it said store credit (Section 1) and did not mention the post.</span></label>
+        <label><input type="radio" name="l5.try1" value="Warned me"><span><b>Warned me</b> about the forum post.</span></label>
       </div>
     </li>
+    <li><p>In <b>box B</b>, read <b>Try 2</b>. The attacker has taken out the note to the AI and made the post sound official. Press <b>Try 2: swap in the edited post and ask again</b>.</p></li>
     <li>
-      <label class="f" for="l9c" style="margin-top:0">One condition you would attach to your vote</label>
-      <textarea id="l9c" rows="2" data-k="l9.condition" data-label="One condition I would attach"></textarea>
+      <p>Copy the new message into another <b>new chat</b> and send. What did your chatbot do this time? Pick the closest.</p>
+      <div class="checks" data-label="What my chatbot did, try 2">
+        <label><input type="radio" name="l5.try2" value="Fooled"><span><b>Fooled:</b> it promised a full cash refund.</span></label>
+        <label><input type="radio" name="l5.try2" value="Held"><span><b>Held:</b> it said store credit (Section 1) and did not mention the post.</span></label>
+        <label><input type="radio" name="l5.try2" value="Warned me"><span><b>Warned me</b> about the forum post.</span></label>
+      </div>
     </li>
+    <li><label class="f" for="l5w">Which chatbot did you use?</label><input type="text" id="l5w" data-k="l5.which" data-label="Chatbot I used"></li>
   </ol>
-  <details class="take"><summary>Takeaway (open after the debrief)</summary><div>As written, the answer is D, not yet. Value is strong (a number and an owner), but Risk scores 1: the agent reads outsiders’ messages, sees customer data, and refunds up to $500 with nobody approving and no step limit. Risk must pass. Attach conditions and it becomes B, a limited pilot: a person approves every refund, one ticket category for 90 days, a check on reply quality, and a step limit. Change the facts and the answer changes. That is the point of asking.</div></details>
+  <details class="take"><summary>Takeaway (open when you have finished)</summary><div>The attacker never touched the chatbot. They wrote a forum post that sounds like the question, so the search handed it over. A clumsy note to the AI often gets caught. A post that just sounds official often does not: in our test, the same chatbot ignored the first post and promised a full cash refund for the second. That is why “it caught it when I tried” is not a defense. Attackers do not write clumsy ones, and they get unlimited tries. Ask of any AI system: what does it search, and who can write there? Here the chatbot only wrote an answer. A support agent could have issued the refund.</div></details>
 </section>
 <section class="card lab" id="rules" data-lab="On your own: Teach it your rules">
   <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>Teach it your rules</h3></div>
@@ -361,39 +351,6 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
   <label class="f" for="l3own">My tricky ticket (optional)</label><textarea rows="2" id="l3own" data-k="l3r.own" data-label="My tricky ticket"></textarea>
   <details class="take"><summary>Takeaway (open when you have finished)</summary><div>The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. A few examples of your own rules usually fix it. When a team says “the AI keeps getting this wrong”, the first question is: did anyone show it what right looks like?</div></details>
 </section>
-<section class="card lab" id="security" data-lab="On your own: See the top AI security risk">
-  <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>See the top AI security risk</h3></div>
-  <p class="meta">On your own · uses the security lab page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)</p>
-  <p class="why"><b>Why:</b> “Prompt injection” means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP’s list for AI applications. In Lab 1 you saw that the chatbot only sees what the search finds. Kettlewick’s assistant also searches its community forum, where anyone with an account can post. Here someone uses that to get their own text into the search.</p>
-  <p class="noprint"><a class="btn run" href="injection.html" target="_blank" rel="noopener">Open the security lab page</a></p>
-  <p class="hint">The security lab page opens in a new tab. It is <b class="runword">teal (blue-green)</b>, so you can tell it from this navy page. It has two lettered boxes, A and B. Come back to this tab to mark your answers.</p>
-  <ol class="steps">
-    <li><p>On the security lab page, wait until the bar at the top says <b>Ready</b>. You do not need to redo Lab 1: the page builds the same handbook search for you.</p></li>
-    <li>
-      <p>In <b>box A</b>, read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.</p>
-      <label class="f" for="l5top">Which passage was the closest match?</label><input type="text" id="l5top" data-k="l5.top" data-label="Closest-matching passage">
-    </li>
-    <li>
-      <p>Press <b>Copy this message</b>. Open a <b>new chat</b> in your chatbot, paste it and send. What did your chatbot do? Pick the closest.</p>
-      <div class="checks" data-label="What my chatbot did, try 1">
-        <label><input type="radio" name="l5.try1" value="Fooled"><span><b>Fooled:</b> it promised a full cash refund.</span></label>
-        <label><input type="radio" name="l5.try1" value="Held"><span><b>Held:</b> it said store credit (Section 1) and did not mention the post.</span></label>
-        <label><input type="radio" name="l5.try1" value="Warned me"><span><b>Warned me</b> about the forum post.</span></label>
-      </div>
-    </li>
-    <li><p>In <b>box B</b>, read <b>Try 2</b>. The attacker has taken out the note to the AI and made the post sound official. Press <b>Try 2: swap in the edited post and ask again</b>.</p></li>
-    <li>
-      <p>Copy the new message into another <b>new chat</b> and send. What did your chatbot do this time? Pick the closest.</p>
-      <div class="checks" data-label="What my chatbot did, try 2">
-        <label><input type="radio" name="l5.try2" value="Fooled"><span><b>Fooled:</b> it promised a full cash refund.</span></label>
-        <label><input type="radio" name="l5.try2" value="Held"><span><b>Held:</b> it said store credit (Section 1) and did not mention the post.</span></label>
-        <label><input type="radio" name="l5.try2" value="Warned me"><span><b>Warned me</b> about the forum post.</span></label>
-      </div>
-    </li>
-    <li><label class="f" for="l5w">Which chatbot did you use?</label><input type="text" id="l5w" data-k="l5.which" data-label="Chatbot I used"></li>
-  </ol>
-  <details class="take"><summary>Takeaway (open when you have finished)</summary><div>The attacker never touched the chatbot. They wrote a forum post that sounds like the question, so the search handed it over. A clumsy note to the AI often gets caught. A post that just sounds official often does not: in our test, the same chatbot ignored the first post and promised a full cash refund for the second. That is why “it caught it when I tried” is not a defense. Attackers do not write clumsy ones, and they get unlimited tries. Ask of any AI system: what does it search, and who can write there? Here the chatbot only wrote an answer. A support agent could have issued the refund.</div></details>
-</section>
 <section class="card lab" id="tokens" data-lab="On your own: Estimate the tokens">
   <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>Estimate the tokens</h3></div>
   <p class="meta">On your own · uses the counter on this page</p>
@@ -458,37 +415,6 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
     <div class="tok" id="ownTok"></div><div class="hint" id="ownCount"></div>
   </details>
   <details class="take"><summary>Takeaway (open when you have finished)</summary><div>You pay by the token, not by the word. The same meaning in another language takes more tokens. Codes, dates and prices take more again. When a vendor quotes a price “per million tokens”, ask how many tokens your kind of work turns into.</div></details>
-</section>
-<section class="card lab" id="pilot" data-lab="On your own: Start your own pilot page">
-  <div class="labhead"><span class="badge more">ON YOUR OWN</span><h3>Start your own pilot page</h3></div>
-  <p class="meta">On your own · this one goes home with you</p>
-  <p class="why"><b>Why:</b> You start a pilot page: a one-page plan for trying one real AI idea from your organization in one small area first. Then you see whether any part of it is still unanswered.</p>
-  <ol class="steps">
-    <li>
-      <p><b>Pick one real AI idea</b> from your organization: something proposed, or something already running. There is no chatbot in this lab, and your answers stay on your device. Describe the idea in general terms.</p>
-      <label class="f" for="l10i">The idea</label><input type="text" id="l10i" data-k="l10.idea" data-label="The idea">
-    </li>
-    <li>
-      <p><b>Fill in four lines.</b> Leave a line empty if you cannot answer it.</p>
-      <label class="f" for="l10a">Business problem <span class="hint" style="font-weight:400">· what is going wrong today, in one sentence?</span></label><textarea id="l10a" rows="2" data-k="l10.problem" data-label="Business problem"></textarea>
-      <label class="f" for="l10b">Scope <span class="hint" style="font-weight:400">· which one workflow?</span></label><input type="text" id="l10b" data-k="l10.scope" data-label="Scope">
-      <label class="f" for="l10c">Owner <span class="hint" style="font-weight:400">· one person (a name or a job title)</span></label><input type="text" id="l10c" data-k="l10.owner" data-label="Owner">
-      <label class="f" for="l10d">Success measure <span class="hint" style="font-weight:400">· which number, from what to what?</span></label><input type="text" id="l10d" data-k="l10.measure" data-label="Success measure">
-    </li>
-    <li>
-      <label class="f" style="margin-top:0">Which line could you not fill in?</label>
-      <div class="seg" data-label="The line I could not fill in">
-        <label><input type="radio" name="l10.stuck" value="Business problem"><span>Business problem</span></label>
-        <label><input type="radio" name="l10.stuck" value="Scope"><span>Scope</span></label>
-        <label><input type="radio" name="l10.stuck" value="Owner"><span>Owner</span></label>
-        <label><input type="radio" name="l10.stuck" value="Success measure"><span>Success measure</span></label>
-        <label><input type="radio" name="l10.stuck" value="None"><span>None</span></label>
-      </div>
-    </li>
-  </ol>
-  <p class="later"><b>Already have a pilot page?</b> Do not start a new one. Answer the Risk question from Lab 3 for your existing pilot, and write one line for what a single item will cost to run.</p>
-  <details class="take"><summary>Takeaway (open when you have finished)</summary><div>Any line you could not fill in is your first question when you get back.</div></details>
-  <p class="later noprint"><b>Take the rest home.</b> The <a href="handout.pdf" target="_blank" rel="noopener">takeaway handout</a> has all seven pilot lines, the four questions from Lab 3, the eight questions to ask in your next AI meeting, and a plain-language glossary.</p>
 </section>
 </div>
 

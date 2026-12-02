@@ -10,16 +10,12 @@ MUST = [
     "ORD-2207 / KW-BLND-89 / 2026-11-20 / $89.00",
     "I was charged twice for order 1182. Please refund one charge.",
     "Look up the order", "List the charges on the order", "Draft a reply", "Send the reply", "Refund $20", "Refund $500",
-    "Which number moves: time, cost, quality or revenue?",
-    "Is there a baseline today? Can we see a result inside 90 days, on one workflow?",
-    "What is the worst it could do if it were tricked?",
     "Estimate the tokens", "Real RAG, in your browser", "Teach it your rules", "Manage the agent", "See the top AI security risk",
     "Cheaper at another shop (happy)", "Dented $45 kettle (angry)", "Change account email (polite)", "Parcel 12 business days late", "Charged $89 twice",
     "The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!",
     "10 or more business days late",
     "On the list",
-    "Score the proposal", "Start your own pilot page",
-    "lowest score", "reads only", "about 40 MB", "Line C is the shortest",
+    "reads only", "about 40 MB", "Line C is the shortest",
 ]
 files = {"labs.md": open("labs.md", encoding="utf-8").read(),
          "index.html + labs.js": html.unescape(open("index.html", encoding="utf-8").read() + open("labs.js", encoding="utf-8").read()),
@@ -30,6 +26,8 @@ MUST_NOT = ["Read the ticket", "Check payment records", "end to end", "same leng
             "Lab 6", "Lab 7", "LAB 6", "LAB 7", "seven short labs", "seven labs",
             # three-lab version (11/29, deck v3.4): Labs 4 and 5 and "five labs" must not come back
             "Lab 4", "Lab 5", "LAB 4", "LAB 5", "five short labs", "five labs"]
+# 12/02, decks v3.17 and v3.18: "Score the proposal" and "Start your own pilot page" were taken out; the security lab is Lab 3
+MUST_NOT += ["two short labs", "pilot.html", "score.html", "Open the security lab page"]
 bad = 0
 for name, text in files.items():
     for m in MUST:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Builds lab-workbook.pdf for the 2-hour version of AI Demystified for Tech Leaders (deck v3.4): three labs, and four to try on your own, as a PDF you can
-type into (form fields) or print and write on. Nine sides: page 1 is how to use it, session 1 is pages 2-3, session 2 is page 4, the four to try on your own are pages 5-8, takeaways on page 9.
+"""Builds lab-workbook.pdf for the 2-hour version of AI Demystified for Tech Leaders (deck v3.18): three labs, and two to try on your own, as a PDF you can
+type into (form fields) or print and write on. Seven sides: page 1 is how to use it, the three labs are pages 2-4, the two to try on your own are pages 5-6, takeaways on page 7.
 Form field names were kept from the 3-hour version: Score the proposal still starts l9_, the pilot page l10_, RAG l2_, the rules lab l3_, Manage the agent l4_, the security lab l5_.
 Run:  python3 build-workbook-pdf.py [output.pdf]      (needs: pip install reportlab)
 SITE below is the address of the lab page; change it here if the repository name changes.
@@ -49,7 +49,7 @@ class Doc:
         c.setStrokeColor(ORANGE); c.setLineWidth(1.2); c.line(M, PH - 0.52 * inch, PW - M, PH - 0.52 * inch)
         c.setFont("Helvetica", 8); c.setFillColor(GREY)
         c.drawString(M, 0.42 * inch, "© 2026 Brent C. Laster & Tech Skills Transformations LLC · For educational use only by the attendees of our workshops.")
-        c.drawRightString(PW - M, 0.42 * inch, f"Page {self.page} of 9")
+        c.drawRightString(PW - M, 0.42 * inch, f"Page {self.page} of 7")
         self.y = PH - 0.8 * inch
     def gap(self, h): self.y -= h
     # ---- text ----
@@ -154,37 +154,35 @@ class Doc:
         w = QrCodeWidget("https://" + url, barLevel="M", barFillColor=NAVY); b = w.getBounds(); s = size / (b[2] - b[0])
         d = Drawing(size, size, transform=[s, 0, 0, s, 0, 0]); d.add(w); renderPDF.draw(d, self.c, M + x, y)
     def save(self):
-        assert self.page == 9, self.page
+        assert self.page == 7, self.page
         assert self.y >= 0.62 * inch, f"page {self.page} overflows: y={self.y:.0f}"; self.c.save()
 
 d = Doc(OUT)
-S1, S2, MORE = "Session 1: the technology", "Session 2: leading it", "More to try on your own"
+S1, MORE = "In the sessions", "More to try on your own"
 
 # ---------------- page 1: how to use, and what is in the workbook ----------------
 d.new_page("How to use this workbook")
 d.c.setFillColor(NAVY); d.c.setFont("Helvetica-Bold", 20); d.c.drawString(M, d.y - 18, "Lab workbook"); d.y -= 30
 qs = 78; top = d.y
 tw = W - qs - 16
-d.para("There are <b>three short labs</b>: two in session 1 and one in session 2. We do them one at a time during the session; each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. <b>Four more</b>, on pages 5 to 8, are for you to try on your own afterwards. Labs 1 and 2, and the security lab, also have their own page on the lab site, where you press the buttons to run the lab; you write your answers here.", BODY, w=tw, after=5)
+d.para("There are <b>three short labs</b>, done during the sessions. We do them one at a time; each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. <b>Two more</b>, on pages 5 and 6, are for you to try on your own afterwards. Labs 1, 2 and 3 also have their own page on the lab site, where you press the buttons to run the lab; you write your answers here.", BODY, w=tw, after=5)
 d.para("<b>How to fill this in:</b> type into the shaded boxes, or print it and write on it. The same labs are online, each on a page of its own, where most of them have something to press or copy:", BODY, w=tw, after=3)
 d.para(f"<b>{SITE}</b> &nbsp;— or scan the code. If your work laptop blocks it, use your phone.", BODY, w=tw, after=8)
 d.qr(SITE, W - qs, top - qs, qs)
 d.y = min(d.y, top - qs - 6)
-d.boxed("<b>One rule: never paste company data into a chatbot.</b> Every lab here that uses a chatbot uses only the sample text in these labs. “Start your own pilot page” (page 8) is about your own work, but it uses no chatbot, and your answers stay with you. Kettlewick is a made-up shop.", st(fontSize=10.5, leading=14, textColor=colors.HexColor("#5A4500")), YEL, YLINE, after=16)
+d.boxed("<b>One rule: never paste company data into a chatbot.</b> Every lab here that uses a chatbot uses only the sample text in these labs. Kettlewick is a made-up shop.", st(fontSize=10.5, leading=14, textColor=colors.HexColor("#5A4500")), YEL, YLINE, after=16)
 
 d.gap(6)
 d.c.setFillColor(NAVY); d.c.setFont("Helvetica-Bold", 14); d.c.drawString(M, d.y - 12, "What is in this workbook"); d.y -= 22
 d.table([64, 250, 150, 44], ["", "Lab", "You need", "Page"], [
-    [("b", "Session 1"), "<b>Lab 1</b> · Real RAG, in your browser", "The Lab 1 page", "2", 24],
+    [("b", "In session"), "<b>Lab 1</b> · Real RAG, in your browser", "The Lab 1 page", "2", 24],
     [("b", ""), "<b>Lab 2</b> · Manage the agent", "The Lab 2 page", "3", 24],
-    [("b", "Session 2"), "<b>Lab 3</b> · Score the proposal", "Nothing", "4", 24],
+    [("b", ""), "<b>Lab 3</b> · See the top AI security risk", "The Lab 3 page and any chatbot", "4", 24],
     [("b", "On your own"), "Teach it your rules", "Any chatbot", "5", 24],
-    [("b", ""), "See the top AI security risk", "The security lab page and any chatbot", "6", 24],
-    [("b", ""), "Estimate the tokens", "Its lab page", "7", 24],
-    [("b", ""), "Start your own pilot page", "Nothing", "8", 24],
-    [("b", ""), "Takeaways, one for each lab", "", "9", 24],
+    [("b", ""), "Estimate the tokens", "Its lab page", "6", 24],
+    [("b", ""), "Takeaways, one for each lab", "", "7", 24],
 ], x=0, after=10)
-d.para("The first three are the labs we do together. The four marked “On your own” are not part of the two sessions: do them whenever you like.", SMALL)
+d.para("The first three are the labs we do together. The two marked “On your own” are not part of the two sessions: do them whenever you like.", SMALL)
 # ---------------- page 2: Lab 1 (RAG) ----------------
 d.new_page(S1)
 d.lab(1, "Real RAG, in your browser", "On your own · uses the Lab 1 page on a phone or laptop",
@@ -227,30 +225,19 @@ d.table([210, 70, W - IND - 280], ["What the agent could do", "On the list?", "Y
 d.step("<b>Which one were you least sure about?</b> The <b>On the list?</b> column has right answers; your Alone / Person / Never choices are your own policy.", after=4)
 d.field(None, "l4_unsure", h=22, after=0)
 
-# ---------------- page 4: Lab 3 (Score the proposal) ----------------
-d.new_page(S2)
-d.lab(3, "Score the proposal", "On your own · the main exercise",
-      "You use four questions to decide whether to fund an AI proposal. The same four are on your takeaway handout: skillrepos.github.io/tlsdemyst/handout.pdf")
-d.boxed("<b>The proposal, from Dana Ruiz, head of customer support:</b> an AI agent answers routine tickets on its own. It reads the ticket and the customer’s emails, looks up the order, sends the reply, and can issue refunds up to $500 without asking anyone.<br/>"
-        "• <b>Why:</b> 50,000 tickets a month; a person takes 9 minutes on each. Target: under 2 minutes for routine tickets. I will own that number.<br/>"
-        "• <b>Data:</b> three years of tickets in our help desk. Two versions of the refund policy are in use; nobody has said which is current.<br/>"
-        "• <b>Build:</b> our own developers, about 4 months. We have not looked at tools we could buy.<br/>"
-        "• <b>Running cost:</b> about 12¢ a ticket in AI fees, about $6,000 a month. No limit on steps.<br/>"
-        "• <b>Measuring it:</b> handling time is recorded today; reply quality is not. Review after 6 months, across all ticket types.", st(fontSize=10.5, leading=13), SAMPLE, bar=NAVY, after=4)
-d.step("<b>Score each question</b> (what is written, not what you hope). Then write what you would ask Dana about your <b>lowest</b> score.", after=3)
-d.para("<b>1</b> = unclear or unacceptable &nbsp;·&nbsp; <b>2</b> = partly answered, needs work &nbsp;·&nbsp; <b>3</b> = clear, backed up, acceptable", st(fontSize=10.5, leading=14), x=IND, after=5)
-qs4 = [("value", "1. Value", "Which number moves: time, cost, quality or revenue? Who has signed up to be measured on it?"),
-       ("feas", "2. Feasibility", "Is the data available and clean? Does a bought tool already do this? Can one team own all of it?"),
-       ("risk", "3. Risk <font color='#C00000'>(must pass)</font>", "What can it see? What can it do without approval? What is the worst it could do if it were tricked?"),
-       ("meas", "4. Measurability <font color='#C00000'>(must pass)</font>", "Is there a baseline today? Can we see a result inside 90 days, on one workflow? <i>(A baseline is today’s number, measured before AI.)</i>")]
-d.table([W - IND - 110, 110], ["Question", "Score"],
-        [[f"<b>{n}</b><br/>{q}", ("r", f"l9_{k}", ["1", "2", "3"]), 30] for k, n, q in qs4], x=IND, after=4)
-d.inline([("What I would ask Dana (lowest score):", "l9_ask", 276)], after=8)
-d.step("<b>Do not add the scores up.</b> Risk and Measurability must pass: a 1 on either one means “not yet”.", after=5)
-d.step("<b>Vote.</b>", after=6)
-d.radios(None, "l9_vote", ["A · full rollout", "B · limited pilot", "C · no", "D · not yet: send it back"], gap=26, after=3)
-d.step("<b>Write one condition you would attach to your vote.</b>", after=5)
-d.field(None, "l9_condition", h=26, multiline=True)
+# ---------------- page 4: Lab 3 (See the top AI security risk) ----------------
+d.new_page(S1)
+d.lab(3, "See the top AI security risk", "On your own · uses the Lab 3 page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)",
+      "“Prompt injection” means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP’s list for AI applications. Kettlewick’s assistant also searches its community forum, where anyone can post. Here someone uses that to get their own text into the search.")
+d.step("Open the Lab 3 page (skillrepos.github.io/tlsdemyst/injection.html). Wait for <b>Ready</b>. You do not need to redo Lab 1.", after=6)
+d.step("In <b>box A</b>, read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.", after=4)
+d.inline([("Which passage was the closest match?", "l5_top", 260)], after=6)
+d.step("Press <b>Copy this message</b>, paste it into a <b>new chat</b> in your chatbot and send. What did it do? Pick the closest.", after=4)
+d.radios(None, "l5_try1", ["Fooled (full cash refund)", "Held (store credit)", "Warned me about the post"], gap=14, after=6)
+d.step("In <b>box B</b>, read <b>Try 2</b>: no note to the AI, it just sounds official. Press <b>Try 2: swap in the edited post and ask again</b>.", after=6)
+d.step("Copy the new message into another <b>new chat</b> and send. What did it do this time? Pick the closest.", after=4)
+d.radios(None, "l5_try2", ["Fooled (full cash refund)", "Held (store credit)", "Warned me about the post"], gap=14, after=6)
+d.inline([("Which chatbot did you use?", "l5_which", 200)], after=14)
 
 # ---------------- page 5: on your own: Teach it your rules ----------------
 d.new_page(MORE)
@@ -283,21 +270,7 @@ d.table([190, 46, cw, cw], ["Ticket", "Rule", "Just ask", "With examples"],
         + [[("b", "AI matched the rule (of 5)"), "", ("f", "l3r_plain_right"), ("f", "l3r_ex_right"), 22]], x=IND, after=6)
 d.para("Most people’s AI follows the rule on 0 or 1 tickets with Just ask, and on all 5 with examples. <b>Want to go further?</b> Write a ticket that would fool the AI without the examples, and try it in both chats.", SMALL, x=IND)
 
-# ---------------- page 6: on your own: See the top AI security risk ----------------
-d.new_page(MORE)
-d.lab("ON YOUR OWN", "See the top AI security risk", "On your own · uses the security lab page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)",
-      "“Prompt injection” means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP’s list for AI applications. Kettlewick’s assistant also searches its community forum, where anyone can post. Here someone uses that to get their own text into the search.")
-d.step("Open the security lab page (skillrepos.github.io/tlsdemyst/injection.html). Wait for <b>Ready</b>. You do not need to redo Lab 1.", after=6)
-d.step("In <b>box A</b>, read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.", after=4)
-d.inline([("Which passage was the closest match?", "l5_top", 260)], after=6)
-d.step("Press <b>Copy this message</b>, paste it into a <b>new chat</b> in your chatbot and send. What did it do? Pick the closest.", after=4)
-d.radios(None, "l5_try1", ["Fooled (full cash refund)", "Held (store credit)", "Warned me about the post"], gap=14, after=6)
-d.step("In <b>box B</b>, read <b>Try 2</b>: no note to the AI, it just sounds official. Press <b>Try 2: swap in the edited post and ask again</b>.", after=6)
-d.step("Copy the new message into another <b>new chat</b> and send. What did it do this time? Pick the closest.", after=4)
-d.radios(None, "l5_try2", ["Fooled (full cash refund)", "Held (store credit)", "Warned me about the post"], gap=14, after=6)
-d.inline([("Which chatbot did you use?", "l5_which", 200)], after=14)
-
-# ---------------- page 7: on your own: Estimate the tokens ----------------
+# ---------------- page 6: on your own: Estimate the tokens ----------------
 d.new_page(MORE)
 d.lab("ON YOUR OWN", "Estimate the tokens", "On your own · uses its lab page (or platform.openai.com/tokenizer)",
       "AI is billed by the “token”: a piece of a word. Here you find out how many tokens three short lines are cut into, and why a short line can cost more than a long one.")
@@ -313,34 +286,16 @@ d.step("<b>Answer two questions.</b>", after=6)
 d.radios("Which line had the most tokens?", "l1_most", ["A", "B", "C"])
 d.radios("Was it the longest line?", "l1_longest", ["Yes", "No"])
 
-# ---------------- page 8: on your own: Start your own pilot page ----------------
-d.new_page(MORE)
-d.lab("ON YOUR OWN", "Start your own pilot page", "On your own · this one goes home with you",
-      "You start a pilot page: a one-page plan for trying one real AI idea from your organization in one small area first. Then you see whether any part of it is still unanswered.")
-d.step("<b>Pick one real AI idea</b> from your organization: something proposed, or something already running. There is no chatbot in this lab, and your answers stay with you. Describe the idea in general terms.", after=6)
-d.field("The idea", "l10_idea", h=26, after=16)
-d.step("<b>Fill in four lines.</b> Leave a line empty if you cannot answer it.", after=8)
-d.field("Business problem <font face='Helvetica' color='#4A5360'>· what is going wrong today, in one sentence?</font>", "l10_problem", h=52, multiline=True, after=10)
-d.field("Scope <font face='Helvetica' color='#4A5360'>· which one workflow?</font>", "l10_scope", h=34, multiline=True, after=10)
-d.field("Owner <font face='Helvetica' color='#4A5360'>· one person (a name or a job title)</font>", "l10_owner", h=26, after=10)
-d.field("Success measure <font face='Helvetica' color='#4A5360'>· which number, from what to what?</font>", "l10_measure", h=34, multiline=True, after=16)
-d.step("<b>Which line could you not fill in?</b>", after=6)
-d.radios(None, "l10_stuck", ["Business problem", "Scope", "Owner", "Success measure", "None"], gap=14, after=20)
-d.boxed("<b>Already have a pilot page?</b> Do not start a new one. Answer the Risk question from Lab 3 for your existing pilot, and write one line for what a single item will cost to run.", BODY, SAMPLE, after=8)
-d.field("What one item will cost to run", "l10_cost", x=0, h=26)
-
-# ---------------- page 9: takeaways ----------------
+# ---------------- page 7: takeaways ----------------
 d.new_page("Both sessions")
 d.c.setFillColor(NAVY); d.c.setFont("Helvetica-Bold", 20); d.c.drawString(M, d.y - 18, "Takeaways"); d.y -= 30
-d.para("One for each lab. Read each of the first three after its debrief, and the other four when you have finished them.", SMALL, after=10)
+d.para("One for each lab. Read each of the first three after its debrief, and the other two when you have finished them.", SMALL, after=10)
 takes = [
  ("1 · Real RAG, in your browser", "RAG is a search, then a hand-over. The search matches on meaning, not on matching words: the handbook never says “parcel” or “smashed”. But it always returns something, even when the handbook has no answer (gift cards). The model only sees what the search found."),
  ("2 · Manage the agent", "Two decisions keep an agent safe: what gets connected (this server offers no refund, so no wording can make the agent issue one), and your policy for what it may do alone among the things it can reach. That policy is often not written down. Writing it is the company’s job, not the vendor’s."),
- ("3 · Score the proposal", "As written, the answer is D, not yet: Value is strong, but Risk scores 1 (outsiders’ messages, customer data, refunds up to $500 with nobody approving, no step limit), and Risk must pass. With conditions it becomes B: a person approves every refund, one ticket category for 90 days, a quality check, a step limit. Change the facts and the answer changes."),
+ ("3 · See the top AI security risk", "The attacker never touched the chatbot. A forum post written to sound like the question got handed over by the search. A clumsy note to the AI often gets caught; a post that just sounds official often does not. Ask of any AI system: what does it search, and who can write there?"),
  ("On your own · Teach it your rules", "The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. When a team says “the AI keeps getting this wrong”, ask: did anyone show it what right looks like?"),
- ("On your own · See the top AI security risk", "The attacker never touched the chatbot. A forum post written to sound like the question got handed over by the search. A clumsy note to the AI often gets caught; a post that just sounds official often does not. Ask of any AI system: what does it search, and who can write there?"),
  ("On your own · Estimate the tokens", "You pay by the token, not by the word. The same meaning in another language takes more tokens. Codes, dates and prices take more again. When a vendor quotes a price “per million tokens”, ask how many tokens your kind of work turns into."),
- ("On your own · Start your own pilot page", "Any line you could not fill in is your first question when you get back."),
 ]
 for t, body in takes:
     d.boxed(f"<b>{t}.</b> {body}", TAKE, LILAC, after=6, pad=6)

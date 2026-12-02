@@ -1,6 +1,6 @@
 # AI Demystified for Tech Leaders — Labs
 
-This repository holds the labs of *AI Demystified for Tech Leaders* (Tech Leader Summit, December 2026): three labs done in the two sessions, and four more to try on your own.
+This repository holds the labs of *AI Demystified for Tech Leaders* (Tech Leader Summit, December 2026): three labs done in the two sessions, and two more to try on your own.
 
 **Open the lab page — https://skillrepos.github.io/tlsdemyst/** — and follow along there. You can type your answers into the page (they stay on your own device), or download the fill-in PDF from it. The takeaway handout is at https://skillrepos.github.io/tlsdemyst/handout.pdf. The same labs are written out in [labs.md](labs.md). The short animations from the session are at https://skillrepos.github.io/tlsdemyst/animations.html, to watch again.
 
@@ -27,9 +27,9 @@ There are two ways to do each lab. Both ways use the same made-up data and get t
 
 - **Lab 1:** open **https://skillrepos.github.io/tlsdemyst/rag.html** (or tap **Lab 1** in the bar at the top of any page) and work through the five boxes on the page.
 - **Lab 2:** open **https://skillrepos.github.io/tlsdemyst/mcp.html** (or tap **Lab 2** in the bar at the top) and work through its six boxes.
-- **Security lab (on your own):** open **https://skillrepos.github.io/tlsdemyst/injection.html** (or tap **More to try** in the bar at the top, then **See the top AI security risk**) and work through its two boxes. It builds the same handbook search as Lab 1 by itself, so Lab 1 does not need to be open.
+- **Lab 3:** open **https://skillrepos.github.io/tlsdemyst/injection.html** (or tap **Lab 3** in the bar at the top) and work through its two boxes. It builds the same handbook search as Lab 1 by itself, so Lab 1 does not need to be open.
 
-The Lab 1 and Lab 2 pages and the security lab page are **teal**; the menu and the other lab pages are **navy**.
+The Lab 1, Lab 2 and Lab 3 pages are **teal**; the menu and the other lab pages are **navy**.
 
 The first visit to the Lab 1 page downloads about 40 MB (the small model that turns text into numbers, and the code that runs it). After that it is saved on your device. Nothing you type leaves your device.
 
@@ -180,10 +180,10 @@ Watch the steps: the model chooses what to ask the server for, reads what comes 
 | `lab-workbook.pdf` | The same labs as a PDF to type into or print |
 | `handout.pdf` | The takeaway handout |
 | `glossary.html` | The handout's glossary as a web page (linked from the bar at the top of every page) |
-| `rag.html`, `mcp.html`, `score.html` | The pages for Labs 1, 2 and 3 |
-| `rules.html`, `injection.html`, `tokens.html`, `pilot.html` | The pages for the four labs to try on your own |
+| `rag.html`, `mcp.html`, `injection.html` | The pages for Labs 1, 2 and 3 |
+| `rules.html`, `tokens.html` | The pages for the two labs to try on your own |
 | `animations.html`, `animations/` | The short animations from the session, to watch again |
-| `kettlewick-handbook.pdf` | The sample document used in Lab 1 and the security lab |
+| `kettlewick-handbook.pdf` | The sample document used in Lab 1 and Lab 3 |
 | `codespace/` | The Codespace versions of Labs 1 and 2 |
 
 ## License
