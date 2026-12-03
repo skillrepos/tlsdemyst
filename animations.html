@@ -44,11 +44,13 @@
 <main>
 
 <div class="card">
-  <p>Eleven short animations, about a minute each. Some were shown in the session, and some are extras on the same topics.</p>
+  <p>Thirteen short animations, about a minute each, and the recorded demo from the session. Some were shown in the session, and some are extras on the same topics.</p>
   <p class="hint">The animations have no sound. The words on the screen explain each step. Press play to start one. For a bigger picture, use the full-screen button on the video, or turn your phone sideways. Any numbers shown inside an animation are made up to show the idea.</p>
   <ul class="list">
     <li><a href="#model">How a model learns</a></li>
+    <li><a href="#model-answers">How a model answers</a></li>
     <li><a href="#rag">How RAG works</a></li>
+    <li><a href="#rag-passages">How RAG finds the right passages</a></li>
     <li><a href="#rag-labels">How RAG works, with labels</a></li>
     <li><a href="#agent">How an agent works</a></li>
     <li><a href="#skill">How a skill works</a></li>
@@ -58,6 +60,7 @@
     <li><a href="#fine-tuning">How fine-tuning works</a></li>
     <li><a href="#prompt-injection">How prompt injection works</a></li>
     <li><a href="#eu-ai-act">How the EU AI Act sorts AI by risk</a></li>
+    <li><a href="#demo-tokens">Recorded demo: how a model reads your words</a></li>
   </ul>
 </div>
 
@@ -70,12 +73,28 @@
     Your browser cannot play this video here. <a href="animations/1-how-a-model-learns.mp4">Open the video file</a>.
   </video>
 </section>
+<section class="card anim" id="model-answers">
+  <h3>How a model answers</h3>
+  <p>A trained model is given numbers, not words. Each piece of text looks up a list of numbers that stands for its meaning. The model scores every possible next piece, picks one, adds it, and runs again: an answer is written one piece at a time.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/11-how-a-model-answers-poster.jpg" aria-label="Animation: How a model answers">
+    <source src="animations/11-how-a-model-answers.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/11-how-a-model-answers.mp4">Open the video file</a>.
+  </video>
+</section>
 <section class="card anim" id="rag">
   <h3>How RAG works</h3>
   <p>RAG is how an AI system answers from your own documents. The documents are split into short passages and stored by meaning. For each question, the closest passages are found and handed to the model along with the question.</p>
   <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/2-how-rag-works-poster.jpg" aria-label="Animation: How RAG works">
     <source src="animations/2-how-rag-works.mp4" type="video/mp4">
     Your browser cannot play this video here. <a href="animations/2-how-rag-works.mp4">Open the video file</a>.
+  </video>
+</section>
+<section class="card anim" id="rag-passages">
+  <h3>How RAG finds the right passages</h3>
+  <p>Each passage, and then the question, is turned into a list of numbers that stands for its meaning. Comparing two lists gives one score for how close they are. The closest passages go to the model with the question, so a low best score means the answer is probably not in your documents.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/12-how-rag-finds-passages-poster.jpg" aria-label="Animation: How RAG finds the right passages">
+    <source src="animations/12-how-rag-finds-passages.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/12-how-rag-finds-passages.mp4">Open the video file</a>.
   </video>
 </section>
 <section class="card anim" id="rag-labels">
@@ -150,6 +169,16 @@
   <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/8-how-the-eu-ai-act-sorts-risk-poster.jpg" aria-label="Animation: How the EU AI Act sorts AI by risk">
     <source src="animations/8-how-the-eu-ai-act-sorts-risk.mp4" type="video/mp4">
     Your browser cannot play this video here. <a href="animations/8-how-the-eu-ai-act-sorts-risk.mp4">Open the video file</a>.
+  </video>
+</section>
+
+<h2 class="session">Recorded demo</h2>
+<section class="card anim" id="demo-tokens">
+  <h3>How a model reads your words</h3>
+  <p>A free web page splits a sentence into pieces (tokens) and shows the number the model is given for each one. Then the same request goes to ChatGPT in three fresh chats, to see whether the answers come out the same. This recording has on-screen notes and no sound.</p>
+  <video controls playsinline preload="none" style="aspect-ratio:16/9" poster="animations/demo-how-a-model-reads-your-words-poster.jpg" aria-label="Recorded demo: How a model reads your words">
+    <source src="animations/demo-how-a-model-reads-your-words.mp4" type="video/mp4">
+    Your browser cannot play this video here. <a href="animations/demo-how-a-model-reads-your-words.mp4">Open the video file</a>.
   </video>
 </section>
 
